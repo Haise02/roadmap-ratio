@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ratio — Architettura Funnel</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Mulish:wght@300;400;500;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1A1714;
+  --ink2: #2E2B27;
+  --muted: #7A7469;
+  --faint: #ADA79F;
+  --gold: #B8935A;
+  --gold-light: #D4AF7A;
+  --gold-bg: #F5EEE3;
+  --gold-border: #E2D0B4;
+  --bg: #FAFAF8;
+  --bg2: #F4F2EE;
+  --bg3: #ECEAE5;
+  --white: #FFFFFF;
+  --border: #E5E2DC;
+  --border2: #D4D0C8;
+  --green: #4A7A5C;
+  --green-bg: #EDF4F0;
+  --red: #8A4A3C;
+  --blue: #3A5E8A;
+  --blue-bg: #EDF1F7;
+  --shadow: 0 2px 16px rgba(26,23,20,0.06);
+  --shadow-md: 0 4px 28px rgba(26,23,20,0.09);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Mulish', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ─── HEADER ─── */
+header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 52px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: var(--shadow);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  background: var(--ink);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  color: var(--gold-light);
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.brand-dot {
+  color: var(--gold);
+}
+
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.header-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.header-badge {
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-border);
+  color: var(--gold);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+/* ─── NAV ─── */
+.nav-wrap {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 52px;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+}
+
+.nav-tab {
+  font-family: 'Mulish', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--faint);
+  padding: 16px 22px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  transition: all 0.2s;
+  letter-spacing: 0.01em;
+}
+
+.nav-tab:hover { color: var(--muted); }
+
+.nav-tab.active {
+  color: var(--ink);
+  border-bottom-color: var(--gold);
+  font-weight: 600;
+}
+
+/* ─── SECTIONS ─── */
+.section {
+  display: none;
+  animation: rise 0.35s ease;
+}
+
+.section.active { display: block; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── HERO BAND ─── */
+.hero-band {
+  background: var(--ink2);
+  padding: 56px 52px 48px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.hero-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 44px;
+  color: #F5F2EE;
+  line-height: 1.15;
+  font-weight: 400;
+}
+
+.hero-title em {
+  color: var(--gold-light);
+  font-style: italic;
+}
+
+.hero-desc {
+  font-size: 14px;
+  color: #9A9590;
+  line-height: 1.75;
+  max-width: 580px;
+  margin-top: 14px;
+}
+
+.hero-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 100px;
+  color: rgba(255,255,255,0.05);
+  line-height: 1;
+  flex-shrink: 0;
+  letter-spacing: -5px;
+}
+
+/* ─── MAIN CONTENT ─── */
+.content {
+  padding: 48px 52px 64px;
+  max-width: 1200px;
+}
+
+/* ─── KPI ROW ─── */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 32px 0;
+}
+
+.kpi {
+  background: var(--white);
+  padding: 22px 20px;
+  text-align: center;
+}
+
+.kpi-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.kpi-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--faint);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ─── SECTION LABEL ─── */
+.s-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.s-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ─── FLOW ROW ─── */
+.flow-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin-bottom: 32px;
+}
+
+.flow-card {
+  flex: 1;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px 20px;
+  position: relative;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.flow-card:hover {
+  border-color: var(--gold-border);
+  box-shadow: var(--shadow);
+}
+
+.flow-arrow {
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  color: var(--faint);
+  font-size: 16px;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.fc-icon {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.fc-step {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: var(--faint);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.fc-title {
+  font-family: 'Mulish', sans-serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-bottom: 9px;
+  line-height: 1.35;
+}
+
+.fc-body {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.fc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 12px;
+}
+
+.tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tag-ch { background: var(--blue-bg); color: var(--blue); }
+.tag-cp { background: var(--gold-bg); color: var(--gold); }
+.tag-te { background: var(--bg3); color: var(--muted); }
+.tag-ct { background: var(--green-bg); color: var(--green); }
+.tag-wn { background: #F7EDEA; color: var(--red); }
+
+/* ─── PHASE HEADER ─── */
+.phase-hdr {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 36px 0 18px;
+}
+
+.phase-pill {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+
+.pp-awareness { background: var(--blue-bg); color: var(--blue); border: 1px solid #C2D3E8; }
+.pp-interest { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+.pp-conversion { background: var(--green-bg); color: var(--green); border: 1px solid #C2DAC9; }
+.pp-retention { background: #F7EDEA; color: var(--red); border: 1px solid #E8CECA; }
+
+.phase-line { flex: 1; height: 1px; background: var(--border2); }
+.phase-name { font-size: 11.5px; color: var(--faint); font-family: 'DM Mono', monospace; }
+
+/* ─── DECISION ─── */
+.decision {
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin: 24px 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.dec-icon { font-size: 22px; flex-shrink: 0; }
+
+.dec-body { flex: 1; }
+
+.dec-title {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.dec-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+.dec-paths {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.dp {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.dp-y { background: var(--green-bg); color: var(--green); border: 1px solid #C2DAC9; }
+.dp-n { background: #F7EDEA; color: var(--red); border: 1px solid #E8CECA; }
+
+/* ─── NOTE ─── */
+.note {
+  background: var(--bg2);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 18px;
+  margin: 20px 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.note strong { color: var(--ink); }
+
+/* ─── GRID ─── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 20px 0; }
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px 20px;
+  transition: box-shadow 0.2s;
+}
+
+.card:hover { box-shadow: var(--shadow); }
+
+.card-title {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-body { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+
+ul.clist { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+
+ul.clist li {
+  font-size: 12.5px;
+  color: var(--muted);
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.5;
+}
+
+ul.clist li::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: var(--faint);
+}
+
+/* ─── EMAIL VERTICAL ─── */
+.email-flow { display: flex; flex-direction: column; gap: 0; }
+
+.ev-row { display: flex; gap: 18px; }
+
+.ev-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 28px;
+}
+
+.ev-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 2px solid var(--gold);
+  flex-shrink: 0;
+  margin-top: 18px;
+}
+
+.ev-conn {
+  width: 1px;
+  flex: 1;
+  background: var(--gold-border);
+  min-height: 20px;
+}
+
+.ev-body {
+  flex: 1;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 10px;
+  transition: box-shadow 0.2s;
+}
+
+.ev-body:hover { box-shadow: var(--shadow); }
+
+.ev-timing {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.ev-title { font-weight: 600; font-size: 13px; color: var(--ink); margin-bottom: 8px; }
+
+.ev-meta { font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+.ev-meta strong { color: var(--ink2); font-weight: 600; }
+
+/* ─── PLAN CARDS ─── */
+.plan-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.plan-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.plan-card:hover { box-shadow: var(--shadow-md); border-color: var(--gold-border); }
+
+.plan-card.main { border-color: var(--gold); background: var(--gold-bg); }
+
+.plan-card.locked {
+  background: var(--bg2);
+  border-color: var(--border2);
+  opacity: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.lock-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(244,242,238,0.88);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  backdrop-filter: blur(2px);
+  z-index: 2;
+}
+
+.lock-icon { font-size: 28px; color: var(--faint); }
+
+.lock-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--faint);
+  text-align: center;
+}
+
+.plan-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--ink);
+}
+
+.plan-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.plan-price span { font-size: 14px; color: var(--muted); margin-left: 4px; font-family: 'Mulish', sans-serif; font-style: italic; }
+
+.plan-desc { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+
+.plan-feats { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+
+.plan-feats li {
+  font-size: 12.5px;
+  color: var(--muted);
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  line-height: 1.45;
+}
+
+.fi { flex-shrink: 0; margin-top: 1px; font-size: 12px; }
+.fi-ok { color: var(--green); }
+.fi-no { color: var(--faint); }
+
+.plan-cta {
+  margin-top: auto;
+  padding: 11px;
+  border-radius: 8px;
+  text-align: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.cta-outline { border: 1.5px solid var(--border2); color: var(--muted); }
+.cta-fill { background: var(--ink); color: var(--white); }
+
+/* ─── HIGHLIGHT ─── */
+.hl-box {
+  background: var(--ink2);
+  border-radius: 12px;
+  padding: 28px 32px;
+  margin: 28px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.hl-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
+
+.hl-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--gold-light);
+  margin-bottom: 8px;
+}
+
+.hl-body { font-size: 13px; color: #9A9590; line-height: 1.7; }
+
+.hl-body strong { color: #E8E2D8; }
+
+/* ─── DIVIDER ─── */
+hr.div { border: none; border-top: 1px solid var(--border); margin: 36px 0; }
+
+/* ─── OVERVIEW CARDS ─── */
+.ov-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.ov-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.ov-card:hover {
+  border-color: var(--gold-border);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.ov-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  color: var(--gold-bg);
+  line-height: 1;
+  margin-bottom: 12px;
+  -webkit-text-stroke: 1px var(--gold-border);
+}
+
+.ov-title { font-weight: 600; font-size: 14px; color: var(--ink); margin-bottom: 6px; }
+.ov-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+.ov-arrow {
+  position: absolute;
+  top: 20px;
+  right: 18px;
+  color: var(--gold-border);
+  font-size: 16px;
+  transition: color 0.2s;
+}
+
+.ov-card:hover .ov-arrow { color: var(--gold); }
+
+/* ─── AD CREATIVE CARD ─── */
+.ad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.ad-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  transition: box-shadow 0.2s;
+}
+
+.ad-card:hover { box-shadow: var(--shadow); }
+
+.ad-type {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.ad-hook {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.ad-body { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  padding: 22px 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0;
+}
+
+.ft-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--faint);
+  letter-spacing: 0.08em;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  header, .nav-wrap, .content, footer { padding-left: 24px; padding-right: 24px; }
+  .hero-band { padding: 36px 24px; }
+  .hero-title { font-size: 32px; }
+  .hero-num { display: none; }
+  .flow-row { flex-direction: column; }
+  .flow-arrow { transform: rotate(90deg); padding: 4px 0; }
+  .plan-row, .ov-grid, .ad-grid, .g2, .g3 { grid-template-columns: 1fr; }
+  .dec-paths { flex-direction: column; }
+}
+
+/* ─── AD CREATIVE FULL ─── */
+.ad-full {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.channel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.cb-meta { background: #EEF0F8; color: #5A6FB5; border: 1px solid #D0D8EF; }
+.cb-email { background: var(--green-bg); color: var(--green); border: 1px solid #C2DAC9; }
+.cb-organic { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+.cb-whatsapp { background: #EDF7F0; color: #3A7A52; border: 1px solid #C2DFD0; }
+
+/* Audience pill */
+.aud-pill {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  background: var(--bg3);
+  color: var(--muted);
+  padding: 3px 8px;
+  border-radius: 10px;
+  display: inline-block;
+  margin-top: 8px;
+  letter-spacing: 0.08em;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-mark">LD</div>
+    <div class="brand-name">Ratio<span class="brand-dot">.</span></div>
+  </div>
+  <div class="header-meta">
+    <span class="header-tag">Architettura Funnel</span>
+    <span class="header-badge">Documento Riservato — Aprile 2026</span>
+  </div>
+</header>
+
+<nav class="nav-wrap">
+  <button class="nav-tab active" onclick="show('overview', this)">Panoramica</button>
+  <button class="nav-tab" onclick="show('acquisition', this)">Acquisizione Lead</button>
+  <button class="nav-tab" onclick="show('waitlist', this)">Funnel Waitlist</button>
+  <button class="nav-tab" onclick="show('trial', this)">Funnel Trial → Paid</button>
+  <button class="nav-tab" onclick="show('email', this)">Sequenza Email</button>
+  <button class="nav-tab" onclick="show('pricing', this)">Piani & Pricing</button>
+</nav>
+
+<main>
+
+<!-- ══════════════ PANORAMICA ══════════════ -->
+<section id="overview" class="section active">
+  <div class="hero-band">
+    <div>
+      <div class="hero-label">Visione d'insieme — Sistema Completo</div>
+      <div class="hero-title">Architettura<br><em>dei Funnel</em></div>
+      <p class="hero-desc">Mappa strategica di tutti i percorsi utente: dalla prima esposizione al brand fino alla conversione in abbonato pagante. Struttura in sequenza — prima validazione con waitlist, poi acquisizione traffico qualificato, poi conversione trial, poi retention mensile.</p>
+    </div>
+    <div class="hero-num">00</div>
+  </div>
+
+  <div class="content">
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-val">€50</div><div class="kpi-label">Trial — 3 giorni</div></div>
+      <div class="kpi"><div class="kpi-val">€315</div><div class="kpi-label">Piano mensile</div></div>
+      <div class="kpi"><div class="kpi-val">72h</div><div class="kpi-label">Finestra di prova</div></div>
+      <div class="kpi"><div class="kpi-val">5</div><div class="kpi-label">Email automatiche</div></div>
+      <div class="kpi"><div class="kpi-val">3</div><div class="kpi-label">Fasi di lancio</div></div>
+    </div>
+
+    <div class="s-label">I 5 macro-funnel del sistema</div>
+
+    <div class="ov-grid">
+      <div class="ov-card" onclick="show('acquisition', document.querySelectorAll('.nav-tab')[1])">
+        <span class="ov-arrow">→</span>
+        <div class="ov-num">01</div>
+        <div class="ov-title">Acquisizione Lead</div>
+        <div class="ov-desc">Generazione traffico qualificato via Meta Ads, contenuto organico e outreach diretto. Micro-test per validare domanda e messaggi prima di scalare.</div>
+      </div>
+      <div class="ov-card" onclick="show('waitlist', document.querySelectorAll('.nav-tab')[2])">
+        <span class="ov-arrow">→</span>
+        <div class="ov-num">02</div>
+        <div class="ov-title">Funnel Waitlist</div>
+        <div class="ov-desc">Pre-lancio: acquisire i primi 100-200 utenti qualificati, validare la domanda, costruire lista calda prima di aprire il trial a pagamento.</div>
+      </div>
+      <div class="ov-card" onclick="show('trial', document.querySelectorAll('.nav-tab')[3])">
+        <span class="ov-arrow">→</span>
+        <div class="ov-num">03</div>
+        <div class="ov-title">Funnel Trial → Paid</div>
+        <div class="ov-desc">Dal checkout €50 all'abbonamento mensile. 72 ore per dimostrare il valore reale del prodotto. Automazione Stripe alla scadenza.</div>
+      </div>
+      <div class="ov-card" onclick="show('email', document.querySelectorAll('.nav-tab')[4])">
+        <span class="ov-arrow">→</span>
+        <div class="ov-num">04</div>
+        <div class="ov-title">Sequenza Email</div>
+        <div class="ov-desc">5 email automatiche durante il trial con obiettivi precisi: attivazione → valore → urgenza → conversione. Più sequenza win-back post scadenza.</div>
+      </div>
+      <div class="ov-card" onclick="show('pricing', document.querySelectorAll('.nav-tab')[5])">
+        <span class="ov-arrow">→</span>
+        <div class="ov-num">05</div>
+        <div class="ov-title">Piani & Pricing</div>
+        <div class="ov-desc">Architettura value-based. Trial come tripwire, piano mensile come prodotto principale. Piani aggiuntivi in definizione.</div>
+      </div>
+      <div class="ov-card">
+        <span class="ov-arrow">→</span>
+        <div class="ov-num">06</div>
+        <div class="ov-title">Retention</div>
+        <div class="ov-desc">Il prodotto stesso è il principale driver di retention. Classifica aggiornata ogni mattina, notifiche scostamento personalizzate, avvisi zona.</div>
+      </div>
+    </div>
+
+    <div class="hl-box">
+      <div class="hl-icon">⚡</div>
+      <div>
+        <div class="hl-title">Ordine di lancio — Perché questa sequenza</div>
+        <div class="hl-body">
+          <strong>Prima la Waitlist (Settimane 1-4):</strong> validare domanda e messaggi con budget micro-test (~€500 ads). Raccogliere lead qualificati e insight reali dal mercato.<br><br>
+          <strong>Poi il Trial (Settimana 5+):</strong> solo dopo che Stripe è attivo e la sequenza email è pronta. Non bruciare traffico pagato senza un sistema di conversione operativo.<br><br>
+          <strong>Poi la Scala (Mese 2-3):</strong> ottimizzare le varianti vincenti degli annunci, aumentare budget sui messaggi con ROAS dimostrato.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ ACQUISIZIONE LEAD ══════════════ -->
+<section id="acquisition" class="section">
+  <div class="hero-band">
+    <div>
+      <div class="hero-label">Funnel #1 — Traffico</div>
+      <div class="hero-title">Acquisizione<br><em>Lead</em></div>
+      <p class="hero-desc">Come portiamo i giusti utenti a conoscere Ratio. Tre canali paralleli con obiettivi e metriche distinti. Il focus iniziale è sul micro-test: capire quale messaggio risuona, prima di investire in scala.</p>
+    </div>
+    <div class="hero-num">01</div>
+  </div>
+
+  <div class="content">
+    <div class="s-label">Canali di acquisizione</div>
+
+    <div class="phase-hdr">
+      <div class="phase-pill pp-awareness">Canale primario</div>
+      <div class="phase-line"></div>
+      <div class="phase-name">Meta Ads — Facebook &amp; Instagram</div>
+    </div>
+
+    <div class="flow-row">
+      <div class="flow-card">
+        <div class="fc-icon">🎯</div>
+        <div class="fc-step">Targeting</div>
+        <div class="fc-title">Definizione Audience</div>
+        <div class="fc-body">Roma + dintorni. Età 28-58. Interessi: investimenti immobiliari, compravendita immobili, rendita passiva, Idealista, Immobiliare.it. Escludi: chi ha interagito con soli portali di affitti.</div>
+        <div class="fc-tags">
+          <span class="tag tag-ch">Facebook Ads</span>
+          <span class="tag tag-ch">Instagram</span>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <div class="fc-icon">🖼️</div>
+        <div class="fc-step">Creatives</div>
+        <div class="fc-title">5 Varianti in A/B Test</div>
+        <div class="fc-body">Micro-test simultaneo su 5 angolazioni diverse: problema, dati, FOMO, autorità, curiosità. Budget €100-150 per variante. Chi vince scala, le altre si chiudono.</div>
+        <div class="fc-tags">
+          <span class="tag tag-cp">Hook forte</span>
+          <span class="tag tag-te">€500 budget test</span>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <div class="fc-icon">📊</div>
+        <div class="fc-step">Ottimizzazione</div>
+        <div class="fc-title">KPI e Scala</div>
+        <div class="fc-body">CTR target &gt;2.5%. CPL target &lt;€8. Dopo 7 giorni: pausa varianti con CTR &lt;1.5%, scala budget sulle vincenti. Lookalike da lista waitlist appena disponibile.</div>
+        <div class="fc-tags">
+          <span class="tag tag-ct">CTR &gt;2.5%</span>
+          <span class="tag tag-te">Lookalike Audience</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-label">5 angolazioni creative — Meta Ads</div>
+
+    <div class="ad-full">
+      <div class="ad-card">
+        <span class="channel-badge cb-meta">Variante A — Problema</span>
+        <div class="ad-hook">"Passi ore su Idealista a scartare annunci inutili. Esiste un modo migliore."</div>
+        <div class="ad-body">Leva sul dolore quotidiano dell'investitore. L'80% del tempo è sprecato a filtrare spazzatura. Ratio inverte questa proporzione: ricevi solo gli immobili che stanno in piedi.</div>
+        <div class="aud-pill">Investitori attivi — hanno già cercato su portali</div>
+      </div>
+      <div class="ad-card">
+        <span class="channel-badge cb-meta">Variante B — Dati</span>
+        <div class="ad-hook">"Roma: 847 immobili in vendita questa settimana. Solo 23 sono sotto il prezzo di mercato."</div>
+        <div class="ad-body">Dato specifico e credibile. Crea curiosità immediata: quali sono questi 23? Dove si trovano? Lo scostamento reale come proof point visivo nell'immagine dell'annuncio.</div>
+        <div class="aud-pill">Segmento analitico — decision maker razionali</div>
+      </div>
+      <div class="ad-card">
+        <span class="channel-badge cb-meta">Variante C — FOMO</span>
+        <div class="ad-hook">"Un investitore a Prati ha fatto un'offerta stamattina. L'annuncio era online da 6 ore."</div>
+        <div class="ad-body">Story concreta e believable. Chi arriva prima vince. Ratio aggiorna la classifica ogni mattina. Il vantaggio competitivo è temporale, non solo informativo.</div>
+        <div class="aud-pill">Agenti hunter — operano in velocità</div>
+      </div>
+      <div class="ad-card">
+        <span class="channel-badge cb-meta">Variante D — Autorità</span>
+        <div class="ad-hook">"I dati di mercato per questa macrozona mostrano questo scostamento. Ecco perché la mia offerta è razionale."</div>
+        <div class="ad-body">Posizionamento come strumento professionale. Non cerchi più l'affare — lo dimostri con i dati davanti all'agente. Leva sul desiderio di controllo e credibilità.</div>
+        <div class="aud-pill">Investitori esperti — 3+ operazioni</div>
+      </div>
+      <div class="ad-card">
+        <span class="channel-badge cb-meta">Variante E — Curiosità</span>
+        <div class="ad-hook">"Roma è già mappata. Vuoi vedere la classifica degli affari di oggi?"</div>
+        <div class="ad-body">Teaser minimale. La domanda aperta genera il click senza spiegare troppo. Funziona come porta d'ingresso per chi è curioso ma non ancora consapevole del problema.</div>
+        <div class="aud-pill">Traffico freddo — prima esposizione al brand</div>
+      </div>
+      <div class="ad-card" style="border: 1px dashed var(--border2); background: var(--bg2);">
+        <span class="channel-badge cb-meta" style="opacity:0.5;">Variante F — Retargeting</span>
+        <div class="ad-hook" style="color: var(--muted);">"Hai visitato la pagina ma non ti sei iscritto. Il tuo slot nella tua zona è ancora libero."</div>
+        <div class="ad-body" style="color: var(--faint);">Annuncio specifico per chi ha già visitato la landing page. Scarcity reale sulla zona di interesse. Attiva dopo 48h dalla prima visita non convertita.</div>
+        <div class="aud-pill">Retargeting — visitatori non convertiti</div>
+      </div>
+    </div>
+
+    <div class="phase-hdr" style="margin-top: 40px;">
+      <div class="phase-pill pp-interest">Canale secondario</div>
+      <div class="phase-line"></div>
+      <div class="phase-name">Contenuto Organico — LinkedIn &amp; Community</div>
+    </div>
+
+    <div class="g3">
+      <div class="card">
+        <div class="card-title"><span class="channel-badge cb-organic" style="margin-bottom:0">LinkedIn</span></div>
+        <ul class="clist" style="margin-top: 10px;">
+          <li>Post settimanali su dati del mercato immobiliare romano</li>
+          <li>Case study: "Questo immobile a Prati aveva il 28% di scarto"</li>
+          <li>Contenuto educativo su come leggere lo street price</li>
+          <li>Targeting: agenti immobiliari e investitori professionali</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="channel-badge cb-whatsapp" style="margin-bottom:0">Community &amp; Referral</span></div>
+        <ul class="clist" style="margin-top: 10px;">
+          <li>Canale WhatsApp riservato ai beta tester iniziali</li>
+          <li>Touchpoint diretto per raccogliere feedback e insight</li>
+          <li>Effetto tribù: chi è dentro vuole restare dentro</li>
+          <li>Meccanismo referral: "Invita un investitore, ottieni X"</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="channel-badge cb-email" style="margin-bottom:0">Outreach Diretto</span></div>
+        <ul class="clist" style="margin-top: 10px;">
+          <li>Script di outreach per 20 casi studio iniziali (beta)</li>
+          <li>Target: flipping company e agenti hunter già attivi a Roma</li>
+          <li>Offerta: accesso beta gratuito in cambio di feedback</li>
+          <li>Obiettivo: 20 early adopter nelle prime 4 settimane</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase-hdr">
+      <div class="phase-pill pp-conversion">Flusso di acquisizione completo</div>
+      <div class="phase-line"></div>
+      <div class="phase-name">Dal traffico freddo al lead qualificato</div>
+    </div>
+
+    <div class="flow-row">
+      <div class="flow-card">
+        <div class="fc-icon">📣</div>
+        <div class="fc-step">Impressione</div>
+        <div class="fc-title">Primo Contatto</div>
+        <div class="fc-body">Annuncio Meta / Post LinkedIn / Outreach diretto. L'utente incontra Ratio per la prima volta. Obiettivo: generare il click verso la landing page.</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <div class="fc-icon">🏠</div>
+        <div class="fc-step">Landing</div>
+        <div class="fc-title">Pagina di Atterraggio</div>
+        <div class="fc-body">Messaggio coerente con l'annuncio (message match). Headline forte, 3 bullet di valore, nessuna distrazione. CTA unico: lascia l'email o accedi al trial.</div>
+        <div class="fc-tags">
+          <span class="tag tag-ct">Tasso conv. target &gt;35%</span>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <div class="fc-icon">📋</div>
+        <div class="fc-step">Qualificazione</div>
+        <div class="fc-title">Form Pre-qualificazione</div>
+        <div class="fc-body">4 domande: ruolo, zone di interesse, operazioni precedenti, obiettivo annuale. Segmenta immediatamente il lead. Informa la personalizzazione delle email successive.</div>
+        <div class="fc-tags">
+          <span class="tag tag-te">Typeform / Form nativo</span>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <div class="fc-icon">✅</div>
+        <div class="fc-step">Ingresso</div>
+        <div class="fc-title">Lead Qualificato</div>
+        <div class="fc-body">Il lead è nella lista waitlist o ha già acquistato il trial. Pixel attivo per retargeting. Sequenza email parte automaticamente entro 10 minuti.</div>
+        <div class="fc-tags">
+          <span class="tag tag-ch">Pixel Meta attivo</span>
+          <span class="tag tag-te">Email automation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Priorità Fase 1 (Settimane 1-4):</strong> Avviare i micro-test Meta con le 5 varianti creative. Obiettivo non è scalare — è capire quale messaggio converte a costo sostenibile. Budget totale test: €500-700. Decisione di scala basata su dati, non supposizioni.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ WAITLIST ══════════════ -->
+<section id="waitlist" class="section">
+  <div class="hero-band">
+    <div>
+      <div class="hero-label">Funnel #2 — Pre-Lancio</div>
+      <div class="hero-title">Funnel<br><em>Waitlist</em></div>
+      <p class="hero-desc">Acquisire i primi utenti qualificati prima che il prodotto sia aperto al pubblico. Creare attesa, validare domanda reale, costruire una lista calda pronta a convertire al lancio.</p>
+    </div>
+    <div class="hero-num">02</div>
+  </div>
+
+  <div class="content">
+
+    <div class="phase-hdr">
+      <div class="phase-pill pp-awareness">Acquisizione</div>
+      <div class="phase-line"></div>
+      <div class="phase-name">Dal traffico freddo all'iscrizione waitlist</div>
+    </div>
+
+    <div class="flow-row">
+      <div class="flow-card">
+        <div class="fc-icon">📣</div>
+        <div class="fc-step">Step 01</div>
+        <div class="fc-title">Traffico da Meta Ads</div>
+        <div class="fc-body">Le varianti vincenti del micro-test portano traffico qualificato. Obiettivo di questa fase: iscrizione alla lista, non acquisto. Abbassa la barriera cognitiva al massimo.</div>
+        <div class="fc-tags">
+          <span class="tag tag-ch">Meta Ads</span>
+          <span class="tag tag-te">Budget €200-400/sett.</span>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <div class="fc-icon">📍</div>
+        <div class="fc-step">Step 02</div>
+        <div class="fc-title">Landing Page Waitlist</div>
+        <div class="fc-body">Headline: <em>"Roma è mappata. Vuoi vedere la classifica degli affari di oggi?"</em> USP in 3 punti. Nessun prezzo esposto. Solo: lascia l'email per accedere per primo.</div>
+        <div class="fc-tags">
+          <span class="tag tag-ct">CTA: Voglio accedere</span>
+          <span class="tag tag-te">Nessun prezzo</span>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <div class="fc-icon">📋</div>
+        <div class="fc-step">Step 03</div>
+        <div class="fc-title">Form Pre-qualificazione</div>
+        <div class="fc-body">4 domande brevi. Ruolo, zona, esperienze, obiettivo. Il completamento del form filtra i curiosi dai realmente interessati. Chi completa è un lead caldo.</div>
+        <div class="fc-tags">
+          <span class="tag tag-te">Segmentazione automatica</span>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <div class="fc-icon">✅</div>
+        <div class="fc-step">Step 04</div>
+        <div class="fc-title">Thank You + Conferma</div>
+        <div class="fc-body">"Sei nella lista. Ti avvisiamo tra i primi." Email di conferma automatica entro 5 minuti. Pixel di conversione attivo. Possibilità di referral per scalare la posizione in lista.</div>
+        <div class="fc-tags">
+          <span class="tag tag-ch">Email T+5min</span>
+          <span class="tag tag-te">Pixel Conversione</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-hdr">
+      <div class="phase-pill pp-interest">Nurturing</div>
+      <div class="phase-line"></div>
+      <div class="phase-name">Sequenza post-iscrizione — costruire attesa e desiderio</div>
+    </div>
+
+    <div class="g3">
+      <div class="card">
+        <div class="card-title">📧 Email W-1 — Benvenuto</div>
+        <div class="card-body">
+          <strong style="color:var(--ink2)">Timing:</strong> Immediata (T+5min)<br><br>
+          Conferma posizione in lista. Racconta il problema che risolvi in modo narrativo: "Passi l'80% del tempo a scartare spazzatura." Nessun link al prodotto. Solo curiosità e promessa.
+        </div>
+        <div class="fc-tags" style="margin-top:12px;">
+          <span class="tag tag-cp">Story-telling</span>
+          <span class="tag tag-cp">Zero friction</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📊 Email W-2 — Prova di Valore</div>
+        <div class="card-body">
+          <strong style="color:var(--ink2)">Timing:</strong> Giorno 3<br><br>
+          "Quanti immobili sono sotto prezzo a Roma questa settimana?" Dato reale estratto dal software (screenshot offuscato della classifica). Crea FOMO sull'informazione che stanno perdendo ogni giorno.
+        </div>
+        <div class="fc-tags" style="margin-top:12px;">
+          <span class="tag tag-cp">FOMO + Dati reali</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🔔 Email W-3 — Apertura Accesso</div>
+        <div class="card-body">
+          <strong style="color:var(--ink2)">Timing:</strong> Giorno 7-10<br><br>
+          "Il tuo accesso è pronto." Link diretto alla landing page trial €50. Urgenza reale: "Solo 20 posti nella prima finestra di accesso." Conversione da lista calda a trial pagante.
+        </div>
+        <div class="fc-tags" style="margin-top:12px;">
+          <span class="tag tag-ct">CTA: Accedi ora — €50</span>
+          <span class="tag tag-wn">Scarcity</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="decision">
+      <div class="dec-icon">🔀</div>
+      <div class="dec-body">
+        <div class="dec-title">Il lead converte entro 48h dall'email di lancio?</div>
+        <div class="dec-desc">Fork fondamentale. Chi converte entra nel Funnel Trial. Chi non converte riceve un follow-up con angolazione diversa, che risponde all'obiezione principale (prezzo, fiducia nel dato, urgenza).</div>
+      </div>
+      <div class="dec-paths">
+        <div class="dp dp-y">✓ Sì → Funnel Trial</div>
+        <div class="dp dp-n">✗ No → Follow-up</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>KPI Waitlist:</strong> CTR annuncio target &gt;2.5% · Conversione landing → form &gt;35% · Tasso apertura email &gt;45% · Conversione waitlist → trial pagante: target 10-15%
+    </div>
+
+    <hr class="div">
+
+    <div class="s-label">Sequenza outreach diretto — contatti non iscritti alla waitlist</div>
+
+    <div class="hl-box" style="margin-bottom: 28px;">
+      <div class="hl-icon">📤</div>
+      <div>
+        <div class="hl-title">Canale parallelo alla waitlist</div>
+        <div class="hl-body">
+          <strong>Destinatari:</strong> contatti già noti (investitori, agenti, network personale) che non si sono iscritti alla waitlist spontaneamente.<br><br>
+          <strong>Differenza chiave:</strong> nessuna urgency di lista. Tono personale, dal fondatore/team direttamente. La persona non ti aspettava — il dato fa il lavoro al posto dell'hype.<br><br>
+          <strong>CTA unica in tutte e 3 le email:</strong> Richiedi accesso gratuito. Flusso di 6 giorni, 3 email, nessun follow-up dopo.
+        </div>
+      </div>
+    </div>
+
+    <div class="email-flow">
+
+      <div class="ev-row">
+        <div class="ev-line"><div class="ev-dot"></div><div class="ev-conn"></div></div>
+        <div class="ev-body">
+          <div class="ev-timing">Giorno 0 · Email 1 di 3</div>
+          <div class="ev-title">📍 Apertura — Hook con dato reale</div>
+          <div class="ev-meta">
+            <strong>Oggetto:</strong> "Ho qualcosa per te su Roma." &nbsp;·&nbsp; <em>A/B: "Un dato su [ZONA] che non trovi altrove."</em><br>
+            <strong>Obiettivo:</strong> Aprire la relazione con un dato credibile e specifico. Nessun hype, nessuna promessa. Il dato fa tutto il lavoro.<br>
+            <strong>Contenuto:</strong> Dato reale su due vie dello stesso quartiere con scostamento di prezzo al mq (es. +42,5% in 800 metri). Breve spiegazione di Ratio. Invito a richiedere accesso gratuito senza impegno.<br>
+            <strong>Tono:</strong> Email personale, firmata col nome reale del mittente. Non "il team Ratio."
+          </div>
+          <div class="fc-tags" style="margin-top: 12px;">
+            <span class="tag tag-cp">Dato personalizzato per zona</span>
+            <span class="tag tag-ct">CTA: Richiedi accesso gratuito</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ev-row">
+        <div class="ev-line"><div class="ev-dot"></div><div class="ev-conn"></div></div>
+        <div class="ev-body">
+          <div class="ev-timing">Giorno 3 · Email 2 di 3</div>
+          <div class="ev-title">📊 Demo in email — La classifica in azione</div>
+          <div class="ev-meta">
+            <strong>Oggetto:</strong> "Ti faccio vedere cosa ha trovato questa settimana." &nbsp;·&nbsp; <em>A/B: "Roma, questa settimana: i top 3 per scostamento."</em><br>
+            <strong>Obiettivo:</strong> Mostrare il prodotto in funzione senza chiedergli di aprire nulla. La classifica arriva direttamente nell'email.<br>
+            <strong>Contenuto:</strong> Numero annunci analizzati nella settimana. Tabella con i top 3 immobili per scostamento: via, scostamento %, street price, prezzo richiesto. Tutti dati reali estratti da Ratio.<br>
+            <strong>P.S.</strong> Recupera chi ha letto la prima email ma non ha risposto, senza sembrare aggressivo.
+          </div>
+          <div class="fc-tags" style="margin-top: 12px;">
+            <span class="tag tag-cp">Dati reali aggiornati</span>
+            <span class="tag tag-ct">CTA: Richiedi accesso gratuito</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ev-row">
+        <div class="ev-line"><div class="ev-dot"></div><div class="ev-conn" style="background: transparent;"></div></div>
+        <div class="ev-body">
+          <div class="ev-timing">Giorno 6 · Email 3 di 3 — Finale</div>
+          <div class="ev-title">🔒 Chiusura accessi — Urgency reale</div>
+          <div class="ev-meta">
+            <strong>Oggetto:</strong> "Ultimo giro. Poi chiudo gli accessi." &nbsp;·&nbsp; <em>A/B: "Te lo dico prima di chiudere la lista."</em><br>
+            <strong>Obiettivo:</strong> Convertire chi è rimasto indeciso. Urgency reale: gli accessi gratuiti vengono selezionati a mano e non sono illimitati.<br>
+            <strong>Contenuto:</strong> "Ultima email, promessa." Selezione manuale degli accessi tra professionisti conosciuti. Nessuna campagna ads, nessuna lista fredda. Se non è il momento, nessun problema — Ratio sarà online al lancio pubblico. Ma l'accesso gratuito chiude qui.<br>
+            <strong>P.S.</strong> "Se non ti interessa, rispondimi con un no. Ti tolgo senza problemi." — riduce le cancellazioni, aumenta la fiducia.
+          </div>
+          <div class="fc-tags" style="margin-top: 12px;">
+            <span class="tag tag-wn">Chiusura accessi manuali</span>
+            <span class="tag tag-ct">CTA: Richiedi accesso gratuito</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="phase-hdr" style="margin-top: 32px;">
+      <div class="phase-pill pp-conversion">Exit conditions</div>
+      <div class="phase-line"></div>
+      <div class="phase-name">La sequenza si ferma prima del termine se</div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">✅ Exit positivo — accesso concesso</div>
+        <ul class="clist" style="margin-top: 8px;">
+          <li>Il contatto risponde a qualsiasi email → stop sequenza, gestione manuale della conversazione</li>
+          <li>Il contatto clicca la CTA in una qualsiasi delle 3 email → stop sequenza, accesso gratuito concesso, avvio onboarding</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">🚫 Exit negativo — fuori dalla lista</div>
+        <ul class="clist" style="margin-top: 8px;">
+          <li>Il contatto risponde "no" o chiede di essere rimosso → stop definitivo, non re-inserire mai questo contatto</li>
+          <li>Nessuna azione dopo Email 3 → stop definitivo. Nessuna ulteriore email.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>KPI Outreach:</strong> Open rate target E1 &gt;45% · E2 &gt;40% · E3 &gt;50% &nbsp;·&nbsp; Reply/CTR target E1 &gt;8% · E2 &gt;12% · E3 &gt;15% &nbsp;·&nbsp; Flusso: 6 giorni, 3 email, nessun follow-up
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ TRIAL ══════════════ -->
+<section id="trial" class="section">
+  <div class="hero-band">
+    <div>
+      <div class="hero-label">Funnel #3 — Conversione</div>
+      <div class="hero-title">Funnel Trial<br><em>→ Paid</em></div>
+      <p class="hero-desc">Dal pagamento del trial all'abbonamento mensile ricorrente. 72 ore per trasformare un curioso in un cliente convinto. Ogni ora ha un obiettivo preciso.</p>
+    </div>
+    <div class="hero-num">03</div>
+  </div>
+
+  <div class="content">
+
+    <div class="phase-hdr">
+      <div class="phase-pill pp-awareness">Ingresso</div>
+      <div class="phase-line"></div>
+      <div class="phase-name">Dal click all'attivazione dell'account</div>
+    </div>
+
+    <div class="flow-row">
+      <div class="flow-card">
+        <div class="fc-icon">🎯</div>
+        <div class="fc-step">T-1</div>
+        <div class="fc-title">Traffico Qualificato</div>
+        <div class="fc-body">Da: lista waitlist attivata / Meta Ads retargeting / referral organico. L'utente è già "caldo": conosce il prodotto, è nel target, ha già espresso interesse concreto.</div>
+        <div class="fc-tags">
+          <span class="tag tag-ch">Waitlist</span>
+          <span class="tag tag-ch">Retargeting</span>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <div class="fc-icon">🏠</div>
+        <div class="fc-step">T-2</div>
+        <div class="fc-title">Landing Page Prodotto</div>
+        <div class="fc-body">Headline: "Un database che si aggiorna ogni mattina. Tu ricevi solo gli immobili che stanno in piedi." Demo visiva della classifica. Pricing chiaro: €50 per 3 giorni full access.</div>
+        <div class="fc-tags">
+          <span class="tag tag-ct">CTA: Inizia il Trial — €50</span>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <div class="fc-icon">💳</div>
+        <div class="fc-step">T-3</div>
+        <div class="fc-title">Checkout Stripe</div>
+        <div class="fc-body">Pagamento sicuro. Dati carta salvati per il rinnovo automatico. GDPR accettato. Conferma email automatica entro 1 minuto dall'acquisto.</div>
+        <div class="fc-tags">
+          <span class="tag tag-te">Stripe Checkout</span>
+          <span class="tag tag-te">GDPR</span>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <div class="fc-icon">🚀</div>
+        <div class="fc-step">T-4</div>
+        <div class="fc-title">Accesso Attivato</div>
+        <div class="fc-body">Redirect immediato al software. Countdown 72h visibile nella dashboard. Email di benvenuto inviata (vedi sequenza email). Countdown psicologico attivo.</div>
+        <div class="fc-tags">
+          <span class="tag tag-te">Auto-login post-Stripe</span>
+          <span class="tag tag-cp">Email T+0h</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-hdr">
+      <div class="phase-pill pp-interest">Le 72 ore</div>
+      <div class="phase-line"></div>
+      <div class="phase-name">La finestra di prova — obiettivi per ora</div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">🕐 T+0h — Il "Momento Magico"</div>
+        <div class="card-body">
+          L'utente deve vedere la sua prima classifica entro 30 minuti dal login. Questo è il momento che separa chi rinnova da chi abbandona.<br><br>
+          <strong style="color:var(--ink2)">Azione chiave:</strong> disegnare la prima macrozona e attivare la visualizzazione della classifica con gli immobili reali della sua zona di interesse.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🕐 T+24h — Prima Prova di Valore</div>
+        <div class="card-body">
+          Email automatica personalizzata sulla zona disegnata. "Nella tua zona ci sono X immobili che superano il 15% di scostamento." Dato reale, specifico, azionabile.<br><br>
+          <strong style="color:var(--ink2)">Obiettivo:</strong> far tornare l'utente nel software e salvare almeno un immobile nei preferiti.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🕐 T+48h — Urgenza</div>
+        <div class="card-body">
+          "Il tuo trial scade domani." Recap personalizzato: zone mappate, immobili visti, scostamento migliore trovato. Presentazione del piano mensile con CTA diretta.<br><br>
+          <strong style="color:var(--ink2)">Tono:</strong> nessun dramma, nessuno sconto. Il prodotto parla da solo.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🕐 T+72h — Scadenza e Fork</div>
+        <div class="card-body">
+          Stripe blocca automaticamente l'accesso. Dashboard mostra il pop-up di upgrade. Email di scadenza inviata simultaneamente con offerta speciale valida 24h.<br><br>
+          <strong style="color:var(--ink2)">Automazione:</strong> tutto gestito lato Stripe + webhook. Zero intervento manuale.
+        </div>
+      </div>
+    </div>
+
+    <div class="decision">
+      <div class="dec-icon">🔀</div>
+      <div class="dec-body">
+        <div class="dec-title">L'utente rinnova entro 24h dalla scadenza?</div>
+        <div class="dec-desc">Chi rinnova entra nel ciclo mensile ricorrente. Chi non rinnova entra nella sequenza win-back: 3 email in 14 giorni, con angolazioni diverse. Ultima email: "Non ti disturberemo più."</div>
+      </div>
+      <div class="dec-paths">
+        <div class="dp dp-y">✓ Sì → Abbonato €315/mese</div>
+        <div class="dp dp-n">✗ No → Win-back 14gg</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>KPI Trial:</strong> Tasso attivazione (disegna ≥1 macrozona entro 24h) target &gt;60% · Tempo al "momento magico" target &lt;30 min · Conversione trial → abbonato target &gt;25%
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ EMAIL ══════════════ -->
+<section id="email" class="section">
+  <div class="hero-band">
+    <div>
+      <div class="hero-label">Funnel #4 — Automazione</div>
+      <div class="hero-title">Sequenza<br><em>Email</em></div>
+      <p class="hero-desc">5 email automatiche nelle 72 ore di trial, più sequenza win-back post scadenza. Ogni email ha un obiettivo preciso, un tono specifico e una CTA unica. Nessuna ridondanza.</p>
+    </div>
+    <div class="hero-num">04</div>
+  </div>
+
+  <div class="content">
+
+    <div class="s-label">Sequenza trial — 72 ore</div>
+
+    <div class="email-flow">
+
+      <div class="ev-row">
+        <div class="ev-line"><div class="ev-dot"></div><div class="ev-conn"></div></div>
+        <div class="ev-body">
+          <div class="ev-timing">T+0h — Immediata · Email 1 di 5</div>
+          <div class="ev-title">📬 Benvenuto &amp; Attivazione</div>
+          <div class="ev-meta">
+            <strong>Oggetto:</strong> "Benvenuto. Roma è tua adesso."<br>
+            <strong>Obiettivo:</strong> Far entrare l'utente nel software entro 1h dall'acquisto.<br>
+            <strong>Contenuto:</strong> Link di login diretto → cosa fare subito (disegna la prima macrozona) → promessa concreta: "Entro 30 minuti vedrai i tuoi primi immobili ordinati per profitto."<br>
+            <strong>Tono:</strong> Energico, diretto, fiducioso. Benvenuto in un posto dove si lavora sul serio.
+          </div>
+          <div class="fc-tags" style="margin-top: 12px;">
+            <span class="tag tag-ct">CTA: Entra nel software</span>
+            <span class="tag tag-cp">Urgenza positiva</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ev-row">
+        <div class="ev-line"><div class="ev-dot"></div><div class="ev-conn"></div></div>
+        <div class="ev-body">
+          <div class="ev-timing">T+6h — Prima giornata · Email 2 di 5</div>
+          <div class="ev-title">🗺️ Guida al Primo Passo</div>
+          <div class="ev-meta">
+            <strong>Oggetto:</strong> "L'unica cosa che devi fare oggi."<br>
+            <strong>Obiettivo:</strong> Far disegnare la prima macrozona a chi non l'ha ancora fatto.<br>
+            <strong>Logica comportamentale:</strong> Chi ha già disegnato riceve invece la sua prima classifica personalizzata con i dati reali della zona. Chi non ha aperto il software riceve il tutorial in 3 step.<br>
+            <strong>Tono:</strong> Pratico, senza friction. "Ci vuole 5 minuti, poi il software lavora per te."
+          </div>
+          <div class="fc-tags" style="margin-top: 12px;">
+            <span class="tag tag-te">Triggered da stato utente</span>
+            <span class="tag tag-cp">Personalizzazione</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ev-row">
+        <div class="ev-line"><div class="ev-dot"></div><div class="ev-conn"></div></div>
+        <div class="ev-body">
+          <div class="ev-timing">T+24h — Giorno 2 · Email 3 di 5</div>
+          <div class="ev-title">💡 Valore Tangibile</div>
+          <div class="ev-meta">
+            <strong>Oggetto:</strong> "Quanti immobili sotto prezzo ci sono nella tua zona in questo momento?"<br>
+            <strong>Obiettivo:</strong> Dimostrare il dato reale. Creare dipendenza dal flusso quotidiano della classifica.<br>
+            <strong>Contenuto:</strong> Numero reale di immobili con scostamento positivo nella zona scelta dall'utente. Spiegazione dello street price. Posizionamento: "L'agente immobiliare di fronte al quale ti siederai non ha questi dati. Tu sì."
+          </div>
+          <div class="fc-tags" style="margin-top: 12px;">
+            <span class="tag tag-cp">Dato personalizzato</span>
+            <span class="tag tag-cp">Differenziazione</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ev-row">
+        <div class="ev-line"><div class="ev-dot"></div><div class="ev-conn"></div></div>
+        <div class="ev-body">
+          <div class="ev-timing">T+48h — Urgenza · Email 4 di 5</div>
+          <div class="ev-title">⏰ "Manca 1 Giorno"</div>
+          <div class="ev-meta">
+            <strong>Oggetto:</strong> "Il tuo accesso scade domani. Cosa hai trovato?"<br>
+            <strong>Obiettivo:</strong> Spingere all'upgrade prima della scadenza, mentre l'accesso è ancora attivo.<br>
+            <strong>Contenuto:</strong> Recap personalizzato (zone mappate, immobili visti, scostamento migliore). Presentazione del piano mensile con prezzo. "Domani la classifica smette di aggiornarsi per te." Bottone upgrade diretto.<br>
+            <strong>Tono:</strong> Nessun dramma. Semplice verità.
+          </div>
+          <div class="fc-tags" style="margin-top: 12px;">
+            <span class="tag tag-wn">Urgenza reale</span>
+            <span class="tag tag-ct">CTA: Continua a €315/mese</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ev-row">
+        <div class="ev-line"><div class="ev-dot"></div><div class="ev-conn" style="background: transparent;"></div></div>
+        <div class="ev-body">
+          <div class="ev-timing">T+72h — Scadenza · Email 5 di 5</div>
+          <div class="ev-title">🔒 Accesso Scaduto</div>
+          <div class="ev-meta">
+            <strong>Oggetto:</strong> "Il tuo accesso è scaduto. Ecco come rientrare."<br>
+            <strong>Obiettivo:</strong> Conversione last-minute con incentivo temporaneo (24h).<br>
+            <strong>Contenuto:</strong> "Hai 24 ore per riprendere l'accesso con la macrozona già salvata." Offerta speciale limitata: primo mese a prezzo ridotto o setup assistito incluso. Dopo 24h: offerta scade, entra nella sequenza win-back.<br>
+            <strong>Tono:</strong> Rispettoso, non disperato. L'offerta è reale, non una trappola.
+          </div>
+          <div class="fc-tags" style="margin-top: 12px;">
+            <span class="tag tag-wn">Offerta 24h</span>
+            <span class="tag tag-ct">CTA: Riattiva l'accesso</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="s-label">Sequenza win-back — per chi non converte</div>
+
+    <div class="flow-row">
+      <div class="flow-card">
+        <div class="fc-icon">📮</div>
+        <div class="fc-step">W+3 giorni</div>
+        <div class="fc-title">Win-Back #1 — Obiezione</div>
+        <div class="fc-body">"Hai avuto dubbi? Ecco le risposte." Le 3 obiezioni più comuni: prezzo, fiducia nel dato, utilità concreta. Tono empatico, non pressante. Nessuna nuova offerta.</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <div class="fc-icon">📮</div>
+        <div class="fc-step">W+7 giorni</div>
+        <div class="fc-title">Win-Back #2 — Caso Reale</div>
+        <div class="fc-body">"Un investitore come te ha trovato questo." Story concreta su Roma con zona e tipologia di immobile reale. CTA al piano mensile. Leva sull'identità professionale.</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <div class="fc-icon">📮</div>
+        <div class="fc-step">W+14 giorni</div>
+        <div class="fc-title">Win-Back #3 — Ultima Chance</div>
+        <div class="fc-body">"Non ti disturberemo più." Offerta finale. Reminder che lo slot di accesso per la loro zona potrebbe essere preso. Dopo questa email: silenzio. Il lead esce dalla sequenza attiva.</div>
+        <div class="fc-tags"><span class="tag tag-wn">Scarcity zona</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ PRICING ══════════════ -->
+<section id="pricing" class="section">
+  <div class="hero-band">
+    <div>
+      <div class="hero-label">Funnel #5 — Revenue</div>
+      <div class="hero-title">Piani &amp;<br><em>Pricing</em></div>
+      <p class="hero-desc">Architettura value-based. Il trial €50 è il tripwire: abbassa la barriera cognitiva, qualifica i professionisti seri. Il piano mensile è il prodotto principale. I piani aggiuntivi sono in fase di definizione.</p>
+    </div>
+    <div class="hero-num">05</div>
+  </div>
+
+  <div class="content">
+
+    <div class="s-label">Architettura dei piani</div>
+
+    <div class="plan-row">
+
+      <!-- Trial -->
+      <div class="plan-card">
+        <div>
+          <div class="plan-name">Trial</div>
+          <div class="plan-price">€50 <span>accesso 3 giorni</span></div>
+          <div class="plan-desc">Il punto di ingresso. €50 è abbastanza per scoraggiare i curiosi, irrisorio per un professionista che vuole verificare la qualità del dato sulla sua zona.</div>
+        </div>
+        <ul class="plan-feats">
+          <li><span class="fi fi-ok">✓</span> Accesso completo a tutte le funzionalità</li>
+          <li><span class="fi fi-ok">✓</span> Macrozone e microzone illimitate</li>
+          <li><span class="fi fi-ok">✓</span> Classifica completa con scostamenti</li>
+          <li><span class="fi fi-ok">✓</span> Street price per zona</li>
+          <li><span class="fi fi-ok">✓</span> Filtri: vendita, nuove costruzioni, metrature</li>
+          <li><span class="fi fi-no">○</span> Avvisi push (solo piano mensile)</li>
+        </ul>
+        <div class="plan-cta cta-outline">Ingresso nel funnel trial</div>
+      </div>
+
+      <!-- Mensile -->
+      <div class="plan-card main">
+        <div>
+          <div class="plan-name">Piano Mensile</div>
+          <div class="plan-price">€315 <span>/mese</span></div>
+          <div class="plan-desc">Il prodotto principale. Accesso completo, classifica aggiornata ogni mattina, avvisi automatici sugli scostamenti. Per l'investitore che vuole un flusso costante di opportunità.</div>
+        </div>
+        <ul class="plan-feats">
+          <li><span class="fi fi-ok">✓</span> Tutto del Trial, senza limiti di tempo</li>
+          <li><span class="fi fi-ok">✓</span> Classifica aggiornata ogni mattina</li>
+          <li><span class="fi fi-ok">✓</span> Avvisi push sugli scostamenti</li>
+          <li><span class="fi fi-ok">✓</span> Notifiche personalizzate per zona</li>
+          <li><span class="fi fi-ok">✓</span> Storico preferiti e immobili salvati</li>
+          <li><span class="fi fi-ok">✓</span> Copertura geografica selezionabile</li>
+        </ul>
+        <div class="plan-cta cta-fill">Piano principale</div>
+      </div>
+
+      <!-- Bloccato -->
+      <div class="plan-card locked">
+        <div class="lock-overlay">
+          <div class="lock-icon">🔒</div>
+          <div class="lock-text">Piano avanzato<br>in definizione</div>
+        </div>
+        <div>
+          <div class="plan-name" style="color:var(--faint)">Piano Avanzato</div>
+          <div class="plan-price" style="color:var(--border2)">— <span>da definire</span></div>
+          <div class="plan-desc" style="color:var(--faint)">Funzionalità e pricing in fase di definizione strategica. Da sbloccare nella fase di ottimizzazione del prodotto.</div>
+        </div>
+        <ul class="plan-feats">
+          <li><span class="fi" style="color:var(--faint)">○</span><span style="color:var(--faint)">Caratteristiche in definizione</span></li>
+          <li><span class="fi" style="color:var(--faint)">○</span><span style="color:var(--faint)">Caratteristiche in definizione</span></li>
+          <li><span class="fi" style="color:var(--faint)">○</span><span style="color:var(--faint)">Caratteristiche in definizione</span></li>
+        </ul>
+        <div class="plan-cta" style="border: 1px dashed var(--border2); color: var(--faint); font-family: 'DM Mono', monospace; font-size: 11px; padding: 11px; text-align: center; border-radius: 8px;">Da definire</div>
+      </div>
+
+    </div>
+
+    <hr class="div">
+
+    <div class="s-label">Copertura geografica — Prodotti Stripe</div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">🗺️ 4 Pacchetti Territoriali</div>
+        <ul class="clist" style="margin-top: 8px;">
+          <li><strong style="color:var(--ink2)">Nord</strong> — Valle d'Aosta, Piemonte, Liguria, Lombardia, Trentino, Veneto, FVG, Emilia Romagna</li>
+          <li><strong style="color:var(--ink2)">Centro</strong> — Sardegna, Toscana, Marche, Umbria, Lazio, Abruzzo</li>
+          <li><strong style="color:var(--ink2)">Sud</strong> — Sicilia, Molise, Campania, Puglia, Basilicata, Calabria</li>
+          <li><strong style="color:var(--ink2)">Italia</strong> — Accesso completo a tutto il territorio nazionale</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">⬆️ Logica Upsell Geografico</div>
+        <ul class="clist" style="margin-top: 8px;">
+          <li>Acquisto Nord → suggerisce Centro e Sud (cross-sell)</li>
+          <li>Acquisto Centro → suggerisce Nord e Sud (cross-sell)</li>
+          <li>Qualsiasi singolo → upsell verso pacchetto "Italia"</li>
+          <li>Trigger automatico Stripe: "Con Italia risparmieresti X rispetto a 2 piani separati"</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hl-box" style="margin-top: 32px;">
+      <div class="hl-icon">📐</div>
+      <div>
+        <div class="hl-title">Razionale del Pricing</div>
+        <div class="hl-body">
+          <strong>Trial €50 come filtro qualitativo:</strong> €50 è irrisorio per un investitore professionista che vuole verificare la qualità del dato. È abbastanza per scoraggiare i curiosi senza reale intenzione d'acquisto. È il costo di 2 caffè a una colazione di lavoro.<br><br>
+          <strong>€315/mese come piano principale:</strong> Un'operazione di flipping produce in media €30.000-50.000 di margine. €315/mese equivale a meno dell'1% del margine su una singola operazione. Il prodotto si ripaga al primo immobile trovato.
+        </div>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top: 24px;">
+      <strong>Costi operativi (Apify — riferimento interno):</strong> 1 run/mese = €80,63 · 2 run/mese = €116,26 · 4 run/mese = €187,52. Con il piano mensile a €315, bastano 1-2 abbonati attivi per coprire l'intera infrastruttura di scraping al livello base.
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="brand" style="gap: 10px;">
+    <div class="brand-mark" style="width:24px; height:24px; font-size:11px;">LD</div>
+    <span class="ft-text">Ratio — LD Group · Documento riservato</span>
+  </div>
+  <div class="ft-text">Architettura Funnel v1.0 — Aprile 2026</div>
+</footer>
+
+<script>
+  function show(id, tabEl) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (tabEl && tabEl.classList) {
+      tabEl.classList.add('active');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Overview card click support
+  document.querySelectorAll('.ov-card').forEach((card, i) => {
+    card.addEventListener('click', function() {
+      const tabs = document.querySelectorAll('.nav-tab');
+      const ids = ['overview','acquisition','waitlist','trial','email','pricing'];
+      if (i < ids.length) {
+        show(ids[i], tabs[i]);
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
