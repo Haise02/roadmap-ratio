@@ -841,8 +841,12 @@ footer {
   <button class="nav-tab" onclick="show('acquisition', this)">Acquisizione Lead</button>
   <button class="nav-tab" onclick="show('waitlist', this)">Funnel Waitlist</button>
   <button class="nav-tab" onclick="show('trial', this)">Funnel Trial → Paid</button>
+  <button class="nav-tab" onclick="show('segmentation', this)">Segmentazione</button>
   <button class="nav-tab" onclick="show('email', this)">Sequenza Email</button>
   <button class="nav-tab" onclick="show('pricing', this)">Piani & Pricing</button>
+  <button class="nav-tab" onclick="show('upsell', this)">Upsell & Bonus</button>
+  <button class="nav-tab" onclick="show('referral', this)">Referral & Community</button>
+  <button class="nav-tab" onclick="show('retention', this)">Retention & Win-Back</button>
 </nav>
 
 <main>
@@ -862,12 +866,12 @@ footer {
     <div class="kpi-row">
       <div class="kpi"><div class="kpi-val">€50</div><div class="kpi-label">Trial — 3 giorni</div></div>
       <div class="kpi"><div class="kpi-val">€315</div><div class="kpi-label">Piano mensile</div></div>
-      <div class="kpi"><div class="kpi-val">72h</div><div class="kpi-label">Finestra di prova</div></div>
-      <div class="kpi"><div class="kpi-val">5</div><div class="kpi-label">Email automatiche</div></div>
-      <div class="kpi"><div class="kpi-val">3</div><div class="kpi-label">Fasi di lancio</div></div>
+      <div class="kpi"><div class="kpi-val">€2.100</div><div class="kpi-label">Piano annuale smart</div></div>
+      <div class="kpi"><div class="kpi-val">3</div><div class="kpi-label">Bucket comportamentali</div></div>
+      <div class="kpi"><div class="kpi-val">10</div><div class="kpi-label">Sezioni del lifecycle</div></div>
     </div>
 
-    <div class="s-label">I 5 macro-funnel del sistema</div>
+    <div class="s-label">I 10 macro-funnel del lifecycle completo</div>
 
     <div class="ov-grid">
       <div class="ov-card" onclick="show('acquisition', document.querySelectorAll('.nav-tab')[1])">
@@ -888,23 +892,47 @@ footer {
         <div class="ov-title">Funnel Trial → Paid</div>
         <div class="ov-desc">Dal checkout €50 all'abbonamento mensile. 72 ore per dimostrare il valore reale del prodotto. Automazione Stripe alla scadenza.</div>
       </div>
-      <div class="ov-card" onclick="show('email', document.querySelectorAll('.nav-tab')[4])">
+      <div class="ov-card" onclick="show('segmentation', document.querySelectorAll('.nav-tab')[4])">
         <span class="ov-arrow">→</span>
         <div class="ov-num">04</div>
-        <div class="ov-title">Sequenza Email</div>
-        <div class="ov-desc">5 email automatiche durante il trial con obiettivi precisi: attivazione → valore → urgenza → conversione. Più sequenza win-back post scadenza.</div>
+        <div class="ov-title">Segmentazione Comportamentale</div>
+        <div class="ov-desc">3 bucket (Attivo / Tiepido / Fantasma) basati sul comportamento nelle prime 48h. Ogni bucket riceve messaggi diversi. Il cuore del sistema personalizzato.</div>
       </div>
-      <div class="ov-card" onclick="show('pricing', document.querySelectorAll('.nav-tab')[5])">
+      <div class="ov-card" onclick="show('email', document.querySelectorAll('.nav-tab')[5])">
         <span class="ov-arrow">→</span>
         <div class="ov-num">05</div>
+        <div class="ov-title">Sequenza Email</div>
+        <div class="ov-desc">Email biforcate per bucket comportamentale. Trial (5 email) + post-scadenza (7 email nei 14 giorni). Trigger basati su azione, non solo sul tempo.</div>
+      </div>
+      <div class="ov-card" onclick="show('pricing', document.querySelectorAll('.nav-tab')[6])">
+        <span class="ov-arrow">→</span>
+        <div class="ov-num">06</div>
         <div class="ov-title">Piani & Pricing</div>
-        <div class="ov-desc">Architettura value-based. Trial come tripwire, piano mensile come prodotto principale. Piani aggiuntivi in definizione.</div>
+        <div class="ov-desc">Architettura decoy a 3 livelli: mensile, annuale smart (raccomandato), annuale pro. Ogni livello ha benefit esclusivi non disponibili nei piani inferiori.</div>
+      </div>
+      <div class="ov-card" onclick="show('upsell', document.querySelectorAll('.nav-tab')[7])">
+        <span class="ov-arrow">→</span>
+        <div class="ov-num">07</div>
+        <div class="ov-title">Upsell & Bonus</div>
+        <div class="ov-desc">Sistema di bonus integrato nel funnel: temporali (alla scadenza), di commitment (piano annuale), e sequenza upsell post-trial con timing preciso.</div>
+      </div>
+      <div class="ov-card" onclick="show('referral', document.querySelectorAll('.nav-tab')[8])">
+        <span class="ov-arrow">→</span>
+        <div class="ov-num">08</div>
+        <div class="ov-title">Referral & Community</div>
+        <div class="ov-desc">Referral diretto (1 mese gratis), partner B2B (agenti hunter), ambassador program (20+ abbonati), webinar mensile come canale di community e riattivazione.</div>
+      </div>
+      <div class="ov-card" onclick="show('retention', document.querySelectorAll('.nav-tab')[9])">
+        <span class="ov-arrow">→</span>
+        <div class="ov-num">09</div>
+        <div class="ov-title">Retention & Win-Back</div>
+        <div class="ov-desc">NPS mese 1, upgrade mensile→annuale (giorno 25), pausa abbonamento come alternativa al churn, nurturing long game mese 1-6 per i non-convertiti.</div>
       </div>
       <div class="ov-card">
         <span class="ov-arrow">→</span>
-        <div class="ov-num">06</div>
-        <div class="ov-title">Retention</div>
-        <div class="ov-desc">Il prodotto stesso è il principale driver di retention. Classifica aggiornata ogni mattina, notifiche scostamento personalizzate, avvisi zona.</div>
+        <div class="ov-num">10</div>
+        <div class="ov-title">KPI & Metriche</div>
+        <div class="ov-desc">Conversion rate 28-35%, referral rate >15%, churn mese 1→2 &lt;20%, NPS >50. Reporting settimanale nelle prime 4 settimane, mensile dopo.</div>
       </div>
     </div>
 
@@ -1454,33 +1482,36 @@ footer {
 <section id="email" class="section">
   <div class="hero-band">
     <div>
-      <div class="hero-label">Funnel #4 — Automazione</div>
+      <div class="hero-label">Funnel #5 — Automazione</div>
       <div class="hero-title">Sequenza<br><em>Email</em></div>
-      <p class="hero-desc">5 email automatiche nelle 72 ore di trial, più sequenza win-back post scadenza. Ogni email ha un obiettivo preciso, un tono specifico e una CTA unica. Nessuna ridondanza.</p>
+      <p class="hero-desc">Email biforcate per bucket comportamentale. Durante il trial (5 email), alla scadenza e nei 14 giorni successivi (7 email). Ogni trigger è basato sull'azione dell'utente, non solo sul tempo trascorso.</p>
     </div>
-    <div class="hero-num">04</div>
+    <div class="hero-num">05</div>
   </div>
 
   <div class="content">
 
-    <div class="s-label">Sequenza trial — 72 ore</div>
+    <div class="note"><strong>Principio chiave:</strong> Le email si biforcano in base al bucket comportamentale (Attivo / Tiepido / Fantasma). Vedi sezione Segmentazione per la logica di assegnazione. Chi converte durante il trial esce dalla sequenza e entra nell'onboarding abbonato.</div>
+
+    <div class="s-label">Sequenza trial — 72 ore (5 email)</div>
 
     <div class="email-flow">
 
       <div class="ev-row">
         <div class="ev-line"><div class="ev-dot"></div><div class="ev-conn"></div></div>
         <div class="ev-body">
-          <div class="ev-timing">T+0h — Immediata · Email 1 di 5</div>
-          <div class="ev-title">📬 Benvenuto &amp; Attivazione</div>
+          <div class="ev-timing">T+0h — Immediata · Email 1 di 5 · Tutti i bucket</div>
+          <div class="ev-title">📬 Conferma acquisto + Attivazione + Seme referral</div>
           <div class="ev-meta">
             <strong>Oggetto:</strong> "Benvenuto. Roma è tua adesso."<br>
-            <strong>Obiettivo:</strong> Far entrare l'utente nel software entro 1h dall'acquisto.<br>
-            <strong>Contenuto:</strong> Link di login diretto → cosa fare subito (disegna la prima macrozona) → promessa concreta: "Entro 30 minuti vedrai i tuoi primi immobili ordinati per profitto."<br>
+            <strong>Obiettivo:</strong> Far entrare l'utente nel software entro 1h. Ancorare il bonus di conversione. Piantare il seme del referral.<br>
+            <strong>Contenuto:</strong> Link login diretto → 3 passi per la prima quick win → <em>"Chi abbonati entro la scadenza del trial riceve [bonus conversione early]"</em> → <em>"Se hai un collega investitore, c'è qualcosa per voi — ti spiego tra 48h."</em><br>
             <strong>Tono:</strong> Energico, diretto, fiducioso. Benvenuto in un posto dove si lavora sul serio.
           </div>
           <div class="fc-tags" style="margin-top: 12px;">
             <span class="tag tag-ct">CTA: Entra nel software</span>
-            <span class="tag tag-cp">Urgenza positiva</span>
+            <span class="tag tag-cp">Bonus annunciato</span>
+            <span class="tag tag-cp">Seme referral</span>
           </div>
         </div>
       </div>
@@ -1488,17 +1519,16 @@ footer {
       <div class="ev-row">
         <div class="ev-line"><div class="ev-dot"></div><div class="ev-conn"></div></div>
         <div class="ev-body">
-          <div class="ev-timing">T+6h — Prima giornata · Email 2 di 5</div>
-          <div class="ev-title">🗺️ Guida al Primo Passo</div>
+          <div class="ev-timing">T+24h — Giorno 1 · Email 2 di 5 · Biforcata per bucket</div>
+          <div class="ev-title">📊 Dato reale dalla classifica (versione per bucket)</div>
           <div class="ev-meta">
-            <strong>Oggetto:</strong> "L'unica cosa che devi fare oggi."<br>
-            <strong>Obiettivo:</strong> Far disegnare la prima macrozona a chi non l'ha ancora fatto.<br>
-            <strong>Logica comportamentale:</strong> Chi ha già disegnato riceve invece la sua prima classifica personalizzata con i dati reali della zona. Chi non ha aperto il software riceve il tutorial in 3 step.<br>
-            <strong>Tono:</strong> Pratico, senza friction. "Ci vuole 5 minuti, poi il software lavora per te."
+            <strong>Bucket A (Attivo):</strong> "Hai già esplorato la classifica. Oggi su [zona] c'è un immobile a 23% sotto media. Ecco perché lo scostamento è così alto." Approfondimento Street Price.<br>
+            <strong>Bucket B/C (Tiepido/Fantasma):</strong> "La classifica di oggi ha X immobili sotto media su Roma. Il primo in assoluto è questo — e lo scostamento ti dice già tutto quello che devi sapere." Tutorial 3 step per disegnare la zona.<br>
+            <strong>Obiettivo comune:</strong> Creare abitudine quotidiana. Far tornare nel software almeno una volta.
           </div>
           <div class="fc-tags" style="margin-top: 12px;">
-            <span class="tag tag-te">Triggered da stato utente</span>
-            <span class="tag tag-cp">Personalizzazione</span>
+            <span class="tag tag-te">Biforcata per bucket</span>
+            <span class="tag tag-cp">Dato reale</span>
           </div>
         </div>
       </div>
@@ -1506,16 +1536,16 @@ footer {
       <div class="ev-row">
         <div class="ev-line"><div class="ev-dot"></div><div class="ev-conn"></div></div>
         <div class="ev-body">
-          <div class="ev-timing">T+24h — Giorno 2 · Email 3 di 5</div>
-          <div class="ev-title">💡 Valore Tangibile</div>
+          <div class="ev-timing">T+48h — Giorno 2 · Email 3 di 5 · Street Price</div>
+          <div class="ev-title">💡 Educazione Street Price + Referral attivato</div>
           <div class="ev-meta">
-            <strong>Oggetto:</strong> "Quanti immobili sotto prezzo ci sono nella tua zona in questo momento?"<br>
-            <strong>Obiettivo:</strong> Dimostrare il dato reale. Creare dipendenza dal flusso quotidiano della classifica.<br>
-            <strong>Contenuto:</strong> Numero reale di immobili con scostamento positivo nella zona scelta dall'utente. Spiegazione dello street price. Posizionamento: "L'agente immobiliare di fronte al quale ti siederai non ha questi dati. Tu sì."
+            <strong>Oggetto:</strong> "Perché nessun agente ha questo numero — e tu sì."<br>
+            <strong>Obiettivo:</strong> Spiegare la logica dello Street Price. Differenziare da qualsiasi competitor. Attivare il referral annunciato al giorno 0.<br>
+            <strong>Contenuto:</strong> Cos'è il prezzo al mq per via specifica vs quartiere. Perché i portali non ce l'hanno. Poi: "Se porti un collega su Ratio, prendi 1 mese gratis. Lui entra a €25 invece di €50." CTA referral + CTA soft verso abbonamento.
           </div>
           <div class="fc-tags" style="margin-top: 12px;">
-            <span class="tag tag-cp">Dato personalizzato</span>
-            <span class="tag tag-cp">Differenziazione</span>
+            <span class="tag tag-cp">Street Price</span>
+            <span class="tag tag-ct">Attiva referral</span>
           </div>
         </div>
       </div>
@@ -1523,17 +1553,18 @@ footer {
       <div class="ev-row">
         <div class="ev-line"><div class="ev-dot"></div><div class="ev-conn"></div></div>
         <div class="ev-body">
-          <div class="ev-timing">T+48h — Urgenza · Email 4 di 5</div>
-          <div class="ev-title">⏰ "Manca 1 Giorno"</div>
+          <div class="ev-timing">T+66h — 6h prima della scadenza · Email 4 di 5</div>
+          <div class="ev-title">⏰ Confronto piani + Bonus early conversion</div>
           <div class="ev-meta">
-            <strong>Oggetto:</strong> "Il tuo accesso scade domani. Cosa hai trovato?"<br>
-            <strong>Obiettivo:</strong> Spingere all'upgrade prima della scadenza, mentre l'accesso è ancora attivo.<br>
-            <strong>Contenuto:</strong> Recap personalizzato (zone mappate, immobili visti, scostamento migliore). Presentazione del piano mensile con prezzo. "Domani la classifica smette di aggiornarsi per te." Bottone upgrade diretto.<br>
-            <strong>Tono:</strong> Nessun dramma. Semplice verità.
+            <strong>Oggetto:</strong> "Tra 6 ore la classifica continuerà ad aggiornarsi. La domanda è: vuoi continuare a vederla?"<br>
+            <strong>Obiettivo:</strong> Spingere all'upgrade prima della scadenza. Presentare i 3 livelli con logica decoy. Ricordare il bonus early.<br>
+            <strong>Contenuto:</strong> Recap numerico personalizzato (X annunci visti, Y zone monitorate) → tabella comparativa 3 piani → reminder: "Abbonandoti oggi ricevi ancora [bonus]. Domani non sarà più disponibile." Nessun countdown timer artificiale.<br>
+            <strong>CTA primaria:</strong> Piano Annuale Smart. <strong>CTA secondaria:</strong> Piano Mensile.
           </div>
           <div class="fc-tags" style="margin-top: 12px;">
             <span class="tag tag-wn">Urgenza reale</span>
-            <span class="tag tag-ct">CTA: Continua a €315/mese</span>
+            <span class="tag tag-ct">CTA: Piano Annuale Smart</span>
+            <span class="tag tag-cp">Decoy pricing</span>
           </div>
         </div>
       </div>
@@ -1542,15 +1573,15 @@ footer {
         <div class="ev-line"><div class="ev-dot"></div><div class="ev-conn" style="background: transparent;"></div></div>
         <div class="ev-body">
           <div class="ev-timing">T+72h — Scadenza · Email 5 di 5</div>
-          <div class="ev-title">🔒 Accesso Scaduto</div>
+          <div class="ev-title">🔒 Accesso scaduto — solo non-convertiti</div>
           <div class="ev-meta">
-            <strong>Oggetto:</strong> "Il tuo accesso è scaduto. Ecco come rientrare."<br>
-            <strong>Obiettivo:</strong> Conversione last-minute con incentivo temporaneo (24h).<br>
-            <strong>Contenuto:</strong> "Hai 24 ore per riprendere l'accesso con la macrozona già salvata." Offerta speciale limitata: primo mese a prezzo ridotto o setup assistito incluso. Dopo 24h: offerta scade, entra nella sequenza win-back.<br>
-            <strong>Tono:</strong> Rispettoso, non disperato. L'offerta è reale, non una trappola.
+            <strong>Oggetto:</strong> "Il tuo accesso è scaduto. Il bonus è ancora valido per 24h."<br>
+            <strong>Obiettivo:</strong> Conversione last-minute. Non disperata — il bonus è reale e scade davvero.<br>
+            <strong>Contenuto:</strong> "La macrozona che hai salvato è ancora lì. Il bonus [X] è valido ancora per 24h, poi passa al piano standard." Link diretto al checkout annuale. Nessun tono di urgenza artificiale — solo i fatti.<br>
+            <strong>Dopo 24h:</strong> entra nella sequenza post-scadenza (Sezione Upsell & Bonus).
           </div>
           <div class="fc-tags" style="margin-top: 12px;">
-            <span class="tag tag-wn">Offerta 24h</span>
+            <span class="tag tag-wn">Bonus 24h reale</span>
             <span class="tag tag-ct">CTA: Riattiva l'accesso</span>
           </div>
         </div>
@@ -1559,29 +1590,51 @@ footer {
 
     <hr class="div">
 
-    <div class="s-label">Sequenza win-back — per chi non converte</div>
+    <div class="s-label">WhatsApp — 3 messaggi chirurgici (solo non-convertiti)</div>
 
     <div class="flow-row">
       <div class="flow-card">
-        <div class="fc-icon">📮</div>
-        <div class="fc-step">W+3 giorni</div>
-        <div class="fc-title">Win-Back #1 — Obiezione</div>
-        <div class="fc-body">"Hai avuto dubbi? Ecco le risposte." Le 3 obiezioni più comuni: prezzo, fiducia nel dato, utilità concreta. Tono empatico, non pressante. Nessuna nuova offerta.</div>
+        <div class="fc-icon">💬</div>
+        <div class="fc-step">T+1h</div>
+        <div class="fc-title">WA #1 — Benvenuto</div>
+        <div class="fc-body">"Ciao [nome], il tuo accesso a Ratio è attivo. La classifica di oggi su Roma è già aggiornata. Buona caccia." Niente CTA, niente link vendita. Tono umano, non automatizzato.</div>
       </div>
       <div class="flow-arrow">→</div>
       <div class="flow-card">
-        <div class="fc-icon">📮</div>
-        <div class="fc-step">W+7 giorni</div>
-        <div class="fc-title">Win-Back #2 — Caso Reale</div>
-        <div class="fc-body">"Un investitore come te ha trovato questo." Story concreta su Roma con zona e tipologia di immobile reale. CTA al piano mensile. Leva sull'identità professionale.</div>
+        <div class="fc-icon">💬</div>
+        <div class="fc-step">T+72h (scadenza)</div>
+        <div class="fc-title">WA #2 — Scadenza</div>
+        <div class="fc-body">"[Nome], il tuo trial è scaduto. Se vuoi continuare, il link è qui: [link checkout]. Il bonus [X] è valido ancora per 24h." Stop. Nient'altro. Brevità = rispetto.</div>
+        <div class="fc-tags"><span class="tag tag-wn">Solo non-convertiti</span></div>
       </div>
       <div class="flow-arrow">→</div>
       <div class="flow-card">
-        <div class="fc-icon">📮</div>
-        <div class="fc-step">W+14 giorni</div>
-        <div class="fc-title">Win-Back #3 — Ultima Chance</div>
-        <div class="fc-body">"Non ti disturberemo più." Offerta finale. Reminder che lo slot di accesso per la loro zona potrebbe essere preso. Dopo questa email: silenzio. Il lead esce dalla sequenza attiva.</div>
-        <div class="fc-tags"><span class="tag tag-wn">Scarcity zona</span></div>
+        <div class="fc-icon">💬</div>
+        <div class="fc-step">T+10 giorni</div>
+        <div class="fc-title">WA #3 — Recovery finale</div>
+        <div class="fc-body">Ultimo tentativo diretto. "Ciao [nome], un ultimo messaggio da parte nostra. C'è qualcosa che non ti ha convinto? Risponderti mi aiuta a migliorare il prodotto." Apre conversazione, non vende.</div>
+        <div class="fc-tags"><span class="tag tag-te">Solo Bucket A non-conv.</span></div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="s-label">LinkedIn DM — Solo Bucket A non-convertiti</div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">📎 Quando usarlo</div>
+        <div class="card-body">
+          Solo per utenti Bucket A (attivi durante il trial) che non hanno convertito dopo 96h dalla scadenza. Se trovi il profilo LinkedIn, un DM personale supera qualsiasi email.<br><br>
+          <strong style="color:var(--ink2)">Template:</strong> "[Nome], ho visto che hai provato Ratio questa settimana. Volevo chiederti direttamente — cosa non ti ha convinto? Anche solo un feedback mi aiuta a migliorare il prodotto. Se invece la questione è il prezzo o il timing, possiamo parlarne."
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📞 Call feedback — Alta priorità</div>
+        <div class="card-body">
+          Bucket A non-convertiti entro 7 giorni dalla scadenza: proponi una call di 15 minuti. Non è una chiamata di vendita — è una chiamata di feedback.<br><br>
+          <strong style="color:var(--ink2)">Perché funziona:</strong> un utente attivo che non ha convertito è il segnale più prezioso. Capire l'obiezione reale ha un tasso di conversione sorprendentemente alto — e ti dà dati per migliorare il funnel.
+        </div>
       </div>
     </div>
 
@@ -1624,11 +1677,11 @@ footer {
       </div>
 
       <!-- Mensile -->
-      <div class="plan-card main">
+      <div class="plan-card">
         <div>
           <div class="plan-name">Piano Mensile</div>
           <div class="plan-price">€315 <span>/mese</span></div>
-          <div class="plan-desc">Il prodotto principale. Accesso completo, classifica aggiornata ogni mattina, avvisi automatici sugli scostamenti. Per l'investitore che vuole un flusso costante di opportunità.</div>
+          <div class="plan-desc">Per chi vuole flessibilità. Accesso completo, classifica aggiornata ogni mattina, avvisi automatici. Nessun impegno annuale.</div>
         </div>
         <ul class="plan-feats">
           <li><span class="fi fi-ok">✓</span> Tutto del Trial, senza limiti di tempo</li>
@@ -1636,28 +1689,45 @@ footer {
           <li><span class="fi fi-ok">✓</span> Avvisi push sugli scostamenti</li>
           <li><span class="fi fi-ok">✓</span> Notifiche personalizzate per zona</li>
           <li><span class="fi fi-ok">✓</span> Storico preferiti e immobili salvati</li>
-          <li><span class="fi fi-ok">✓</span> Copertura geografica selezionabile</li>
+          <li><span class="fi fi-no">○</span> Alert personalizzati avanzati (solo annuale)</li>
         </ul>
-        <div class="plan-cta cta-fill">Piano principale</div>
+        <div class="plan-cta cta-outline">Flessibilità mensile</div>
       </div>
 
-      <!-- Bloccato -->
-      <div class="plan-card locked">
-        <div class="lock-overlay">
-          <div class="lock-icon">🔒</div>
-          <div class="lock-text">Piano avanzato<br>in definizione</div>
-        </div>
+      <!-- Annuale Smart — RACCOMANDATO (decoy center) -->
+      <div class="plan-card main">
         <div>
-          <div class="plan-name" style="color:var(--faint)">Piano Avanzato</div>
-          <div class="plan-price" style="color:var(--border2)">— <span>da definire</span></div>
-          <div class="plan-desc" style="color:var(--faint)">Funzionalità e pricing in fase di definizione strategica. Da sbloccare nella fase di ottimizzazione del prodotto.</div>
+          <div class="plan-name">Annuale Smart ⭐</div>
+          <div class="plan-price">€175 <span>/mese · €2.100/anno</span></div>
+          <div class="plan-desc">Il piano raccomandato. Chi fa almeno 1 operazione l'anno risparmia €1.680 rispetto al mensile — e zero pensieri per 12 mesi.</div>
         </div>
         <ul class="plan-feats">
-          <li><span class="fi" style="color:var(--faint)">○</span><span style="color:var(--faint)">Caratteristiche in definizione</span></li>
-          <li><span class="fi" style="color:var(--faint)">○</span><span style="color:var(--faint)">Caratteristiche in definizione</span></li>
-          <li><span class="fi" style="color:var(--faint)">○</span><span style="color:var(--faint)">Caratteristiche in definizione</span></li>
+          <li><span class="fi fi-ok">✓</span> Tutto del Piano Mensile</li>
+          <li><span class="fi fi-ok">✓</span> Risparmio 44% vs piano mensile</li>
+          <li><span class="fi fi-ok">✓</span> Report settimanale dedicato alla zona</li>
+          <li><span class="fi fi-ok">✓</span> Alert personalizzati per fascia prezzo e zona</li>
+          <li><span class="fi fi-ok">✓</span> Accesso beta feature prima del roll-out</li>
+          <li><span class="fi fi-ok">✓</span> Report storico 30 giorni incluso all'attivazione</li>
         </ul>
-        <div class="plan-cta" style="border: 1px dashed var(--border2); color: var(--faint); font-family: 'DM Mono', monospace; font-size: 11px; padding: 11px; text-align: center; border-radius: 8px;">Da definire</div>
+        <div class="plan-cta cta-fill">Piano raccomandato</div>
+      </div>
+
+      <!-- Annuale Pro -->
+      <div class="plan-card">
+        <div>
+          <div class="plan-name">Annuale Pro</div>
+          <div class="plan-price">€233 <span>/mese · €2.800/anno</span></div>
+          <div class="plan-desc">Il piano per chi opera su più zone o gestisce mandati per conto di investitori terzi. Include tutto dell'Annuale Smart più servizi ad alto valore percepito.</div>
+        </div>
+        <ul class="plan-feats">
+          <li><span class="fi fi-ok">✓</span> Tutto dell'Annuale Smart</li>
+          <li><span class="fi fi-ok">✓</span> Alert personalizzati avanzati (filtri multipli)</li>
+          <li><span class="fi fi-ok">✓</span> Onboarding dedicato (call 30 min con il team)</li>
+          <li><span class="fi fi-ok">✓</span> Accesso beta a nuove feature prima del roll-out</li>
+          <li><span class="fi fi-ok">✓</span> Slot consulenza strategica trimestrale</li>
+          <li><span class="fi fi-ok">✓</span> Report mensile personalizzato sulla zona di interesse</li>
+        </ul>
+        <div class="plan-cta cta-outline">Per operatori strutturati</div>
       </div>
 
     </div>
@@ -1690,16 +1760,499 @@ footer {
     <div class="hl-box" style="margin-top: 32px;">
       <div class="hl-icon">📐</div>
       <div>
-        <div class="hl-title">Razionale del Pricing</div>
+        <div class="hl-title">Razionale del Pricing — Logica Decoy</div>
         <div class="hl-body">
-          <strong>Trial €50 come filtro qualitativo:</strong> €50 è irrisorio per un investitore professionista che vuole verificare la qualità del dato. È abbastanza per scoraggiare i curiosi senza reale intenzione d'acquisto. È il costo di 2 caffè a una colazione di lavoro.<br><br>
-          <strong>€315/mese come piano principale:</strong> Un'operazione di flipping produce in media €30.000-50.000 di margine. €315/mese equivale a meno dell'1% del margine su una singola operazione. Il prodotto si ripaga al primo immobile trovato.
+          <strong>Trial €50 come filtro qualitativo:</strong> €50 è irrisorio per un investitore professionista che vuole verificare la qualità del dato. È abbastanza per scoraggiare i curiosi senza reale intenzione d'acquisto.<br><br>
+          <strong>Mensile €315 come ancora verso l'annuale:</strong> Esiste per far sembrare l'annuale la scelta ovvia. Non è il piano principale — è il punto di riferimento psicologico che fa percepire il risparmio dell'annuale.<br><br>
+          <strong>Annuale Smart €175/mese come scelta raccomandata:</strong> Il piano da spingere. 44% di risparmio vs mensile. Un'operazione di flipping produce €30-50k di margine. €2.100/anno è meno del 7% del margine su una singola operazione.<br><br>
+          <strong>Annuale Pro €233/mese come ancora verso il basso:</strong> Il piano premium esiste per far sembrare l'Annuale Smart il compromesso intelligente. Non deve vendere molto — deve fare da ancora alta.
         </div>
       </div>
     </div>
 
     <div class="note" style="margin-top: 24px;">
       <strong>Costi operativi (Apify — riferimento interno):</strong> 1 run/mese = €80,63 · 2 run/mese = €116,26 · 4 run/mese = €187,52. Con il piano mensile a €315, bastano 1-2 abbonati attivi per coprire l'intera infrastruttura di scraping al livello base.
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ SEGMENTAZIONE ══════════════ -->
+<section id="segmentation" class="section">
+  <div class="hero-band">
+    <div>
+      <div class="hero-label">Funnel #4 — Personalizzazione</div>
+      <div class="hero-title">Segmentazione<br><em>Comportamentale</em></div>
+      <p class="hero-desc">Il cuore del sistema. Ogni utente trial viene assegnato a uno dei 3 bucket entro le prime 48h in base al comportamento reale — non alle sue intenzioni dichiarate. Bucket diverso = messaggio diverso = conversione più alta.</p>
+    </div>
+    <div class="hero-num">04</div>
+  </div>
+
+  <div class="content">
+
+    <div class="note"><strong>Come si implementa:</strong> Bastano 3 tag nel CRM (Brevo o HubSpot). Trigger automatici basati su: apertura app, sessioni di utilizzo, zone disegnate. Assegnazione definitiva a T+48h. Chi non ha ancora un bucket a T+48h va automaticamente in Bucket C.</div>
+
+    <div class="s-label">I 3 bucket comportamentali</div>
+
+    <div class="g3">
+      <div class="card" style="border-top: 3px solid var(--green);">
+        <div class="card-title" style="color: var(--green);">🟢 Bucket A — Utente Attivo</div>
+        <div class="card-body">
+          <strong style="color:var(--ink2)">Segnali:</strong> Ha aperto la classifica 3+ volte nelle prime 48h. Ha disegnato almeno 1 macrozona. Ha interagito (salvato immobili, applicato filtri).<br><br>
+          <strong style="color:var(--ink2)">Diagnosi:</strong> Ha già trovato valore. Il rischio non è la mancanza di convincimento — è l'inerzia decisionale.<br><br>
+          <strong style="color:var(--ink2)">Messaggio:</strong> "Stai già vedendo risultati. Non interrompere il flusso."<br><br>
+          <strong style="color:var(--ink2)">Priorità follow-up:</strong> Massima. Se non converte dopo la scadenza, è il candidato per la call di feedback.
+        </div>
+      </div>
+      <div class="card" style="border-top: 3px solid var(--gold);">
+        <div class="card-title" style="color: var(--gold);">🟡 Bucket B — Utente Tiepido</div>
+        <div class="card-body">
+          <strong style="color:var(--ink2)">Segnali:</strong> Ha aperto 1-2 volte. Navigazione superficiale. Non ha disegnato zone o le ha disegnate ma non ha esplorato la classifica.<br><br>
+          <strong style="color:var(--ink2)">Diagnosi:</strong> Non ha ancora trovato la quick win. Probabilmente è stato interrotto o aveva aspettative diverse sull'onboarding.<br><br>
+          <strong style="color:var(--ink2)">Messaggio:</strong> "Lascia che ti mostriamo cosa ti sei perso. Ci vuole 5 minuti."<br><br>
+          <strong style="color:var(--ink2)">Priorità follow-up:</strong> Alta. Spesso si converte con una singola email che mostra un dato reale sulla loro zona.
+        </div>
+      </div>
+      <div class="card" style="border-top: 3px solid var(--red);">
+        <div class="card-title" style="color: var(--red);">🔴 Bucket C — Utente Fantasma</div>
+        <div class="card-body">
+          <strong style="color:var(--ink2)">Segnali:</strong> Ha acquistato ma non ha mai aperto, oppure ha aperto solo il giorno 1 per pochi minuti e non è mai tornato.<br><br>
+          <strong style="color:var(--ink2)">Diagnosi:</strong> Qualcosa ha bloccato l'onboarding — distrazione, aspettativa non calibrata, barriera tecnica percepita.<br><br>
+          <strong style="color:var(--ink2)">Messaggio:</strong> "Sei ancora in tempo. Ecco come partire in 3 minuti — il tutorial completo."<br><br>
+          <strong style="color:var(--ink2)">Priorità follow-up:</strong> Media. Sequenza più educativa e meno sales. Se non risponde a nessun touchpoint, entra nel nurturing passivo a bassa frequenza.
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="s-label">Matrice canale × bucket — touchpoint post-scadenza</div>
+
+    <div class="card" style="overflow-x:auto; margin: 20px 0;">
+      <table style="width:100%; border-collapse:collapse; font-size:12.5px;">
+        <thead>
+          <tr style="background:var(--bg2);">
+            <th style="padding:10px 14px; text-align:left; color:var(--ink); font-weight:600; border-bottom:1px solid var(--border);">Touchpoint</th>
+            <th style="padding:10px 14px; text-align:center; color:var(--green); font-weight:600; border-bottom:1px solid var(--border);">Bucket A</th>
+            <th style="padding:10px 14px; text-align:center; color:var(--gold); font-weight:600; border-bottom:1px solid var(--border);">Bucket B</th>
+            <th style="padding:10px 14px; text-align:center; color:var(--red); font-weight:600; border-bottom:1px solid var(--border);">Bucket C</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:10px 14px; color:var(--ink2); font-weight:500;">Email scadenza (T+72h)</td>
+            <td style="padding:10px 14px; text-align:center; color:var(--green);">✓ Bonus early scaduto</td>
+            <td style="padding:10px 14px; text-align:center; color:var(--gold);">✓ + Tutorial richiamo</td>
+            <td style="padding:10px 14px; text-align:center; color:var(--red);">✓ + Guida onboarding</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border); background:var(--bg);">
+            <td style="padding:10px 14px; color:var(--ink2); font-weight:500;">WhatsApp scadenza (T+72h)</td>
+            <td style="padding:10px 14px; text-align:center; color:var(--green);">✓ Personale</td>
+            <td style="padding:10px 14px; text-align:center; color:var(--gold);">✓ Personale</td>
+            <td style="padding:10px 14px; text-align:center; color:var(--muted);">— (rischio spam)</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:10px 14px; color:var(--ink2); font-weight:500;">Email bonus temporale (T+96h)</td>
+            <td style="padding:10px 14px; text-align:center; color:var(--green);">✓</td>
+            <td style="padding:10px 14px; text-align:center; color:var(--gold);">✓</td>
+            <td style="padding:10px 14px; text-align:center; color:var(--red);">✓</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border); background:var(--bg);">
+            <td style="padding:10px 14px; color:var(--ink2); font-weight:500;">LinkedIn DM (T+96-120h)</td>
+            <td style="padding:10px 14px; text-align:center; color:var(--green);">✓ Priorità alta</td>
+            <td style="padding:10px 14px; text-align:center; color:var(--muted);">— opzionale</td>
+            <td style="padding:10px 14px; text-align:center; color:var(--muted);">—</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:10px 14px; color:var(--ink2); font-weight:500;">Call feedback (T+7gg)</td>
+            <td style="padding:10px 14px; text-align:center; color:var(--green);">✓ Priorità massima</td>
+            <td style="padding:10px 14px; text-align:center; color:var(--muted);">— opzionale</td>
+            <td style="padding:10px 14px; text-align:center; color:var(--muted);">—</td>
+          </tr>
+          <tr style="background:var(--bg);">
+            <td style="padding:10px 14px; color:var(--ink2); font-weight:500;">WhatsApp recovery (T+10gg)</td>
+            <td style="padding:10px 14px; text-align:center; color:var(--green);">✓ Ultimo tentativo</td>
+            <td style="padding:10px 14px; text-align:center; color:var(--muted);">— opzionale</td>
+            <td style="padding:10px 14px; text-align:center; color:var(--muted);">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note"><strong>Regola d'oro:</strong> Non usare i canali ad alto impatto (WhatsApp, LinkedIn, call) su utenti che non hanno dimostrato interesse attivo. Sprecheresti il canale e potenzialmente bruceresti il rapporto. Concentrali sul Bucket A — dove il ROI è massimo.</div>
+
+  </div>
+</section>
+
+<!-- ══════════════ UPSELL & BONUS ══════════════ -->
+<section id="upsell" class="section">
+  <div class="hero-band">
+    <div>
+      <div class="hero-label">Funnel #7 — Conversione</div>
+      <div class="hero-title">Upsell<br><em>&amp; Bonus</em></div>
+      <p class="hero-desc">I bonus non sono disperazione — sono acceleratori dell'azione giusta al momento giusto. Ogni bonus è annunciato prima dell'acquisto e ha una logica economica precisa. Nessuno sconto reattivo che distrugga il pricing power.</p>
+    </div>
+    <div class="hero-num">07</div>
+  </div>
+
+  <div class="content">
+
+    <div class="s-label">Sequenza upsell post-trial — timeline precisa</div>
+
+    <div class="email-flow">
+      <div class="ev-row">
+        <div class="ev-line"><div class="ev-dot"></div><div class="ev-conn"></div></div>
+        <div class="ev-body">
+          <div class="ev-timing">T+72h — Scadenza trial</div>
+          <div class="ev-title">🔓 Offerta strutturata — 3 piani con decoy</div>
+          <div class="ev-meta">
+            Presenta i 3 piani (Mensile / Annuale Smart / Annuale Pro) con tabella comparativa. Nessuno sconto. Il valore parla da solo. L'Annuale Smart è evidenziato come raccomandato. <strong>Il Mensile esiste per ancorare il risparmio dell'annuale. Il Pro esiste per ancorare verso il basso.</strong>
+          </div>
+          <div class="fc-tags" style="margin-top: 12px;"><span class="tag tag-ct">Decoy pricing attivo</span></div>
+        </div>
+      </div>
+
+      <div class="ev-row">
+        <div class="ev-line"><div class="ev-dot"></div><div class="ev-conn"></div></div>
+        <div class="ev-body">
+          <div class="ev-timing">T+96h — Bonus temporale (non tocca il prezzo)</div>
+          <div class="ev-title">🎁 Bonus A: Report storico 30 giorni</div>
+          <div class="ev-meta">
+            "Nelle prossime 48h, chi si abbona riceve il report storico degli ultimi 30 giorni di mercato romano." Non è uno sconto — è un'opportunità di informazione che un investitore professionista non vuole perdere. Scade davvero. Viene comunicato nell'email di conferma acquisto trial (giorno 0) così non sembra improvvisato.
+          </div>
+          <div class="fc-tags" style="margin-top: 12px;"><span class="tag tag-wn">Scade T+144h</span><span class="tag tag-cp">No sconto — valore aggiunto</span></div>
+        </div>
+      </div>
+
+      <div class="ev-row">
+        <div class="ev-line"><div class="ev-dot"></div><div class="ev-conn"></div></div>
+        <div class="ev-body">
+          <div class="ev-timing">T+120h — Social proof + domanda aperta</div>
+          <div class="ev-title">💬 Email: "C'è qualcosa che non ti ha convinto?"</div>
+          <div class="ev-meta">
+            "X persone che hanno fatto il trial questa settimana hanno già trovato la loro prossima operazione." (dato reale appena disponibile). Chiude con: "C'è qualcosa che non ti ha convinto? Rispondimi qui — voglio capire." Doppio obiettivo: convertire chi era sul bordo + raccogliere obiezioni reali per migliorare il funnel.
+          </div>
+          <div class="fc-tags" style="margin-top: 12px;"><span class="tag tag-cp">Social proof</span><span class="tag tag-te">Domanda aperta</span></div>
+        </div>
+      </div>
+
+      <div class="ev-row">
+        <div class="ev-line"><div class="ev-dot"></div><div class="ev-conn"></div></div>
+        <div class="ev-body">
+          <div class="ev-timing">T+144h — Recovery sul prezzo (solo se necessario)</div>
+          <div class="ev-title">💰 Offerta recovery: primo mese a €199</div>
+          <div class="ev-meta">
+            Solo per chi non ha risposto a nessun touchpoint precedente. <strong>Non scontare l'annuale</strong> — offri il primo mese mensile a €199 come "offerta lancio" una tantum. Questo mantiene il pricing power sul piano principale intatto e dà una via d'uscita economica a chi aveva resistenza sul prezzo. Dopo: se non converte, entra nel nurturing long game.
+          </div>
+          <div class="fc-tags" style="margin-top: 12px;"><span class="tag tag-wn">Solo non-convertiti</span><span class="tag tag-ct">€199 primo mese — una tantum</span></div>
+        </div>
+      </div>
+
+      <div class="ev-row">
+        <div class="ev-line"><div class="ev-dot"></div><div class="ev-conn" style="background:transparent;"></div></div>
+        <div class="ev-body">
+          <div class="ev-timing">T+168h (7gg) — Ultimo tentativo diretto</div>
+          <div class="ev-title">📞 Call o DM LinkedIn — Bucket A priority</div>
+          <div class="ev-meta">
+            Solo per Bucket A non-convertiti. Call di 15 minuti o DM LinkedIn personale. Non è una chiamata di vendita — è una conversazione. "Cosa non ti ha convinto?" Spesso converte. Sempre produce informazioni preziose per ottimizzare il funnel.
+          </div>
+          <div class="fc-tags" style="margin-top: 12px;"><span class="tag tag-te">Solo Bucket A</span></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="s-label">Struttura bonus — 3 categorie</div>
+
+    <div class="g3">
+      <div class="card" style="border-top: 3px solid var(--blue);">
+        <div class="card-title">⚡ Bonus Temporali</div>
+        <div class="card-body">
+          Legati alla finestra di decisione. Non toccano il prezzo — aggiungono valore.<br><br>
+          <ul class="clist">
+            <li><strong style="color:var(--ink2)">Report storico 30 giorni</strong> — chi abbonati entro T+144h dalla scadenza</li>
+            <li><strong style="color:var(--ink2)">Setup guidato zone</strong> — call 20 min col team (alto perceived value, basso costo)</li>
+            <li><strong style="color:var(--ink2)">Accesso classifica storica</strong> — feature da sbloccare, non sconto</li>
+          </ul><br>
+          <strong style="color:var(--ink2)">Regola:</strong> Tutti i bonus temporali devono essere annunciati nell'email di conferma acquisto trial (T+0h). Non devono sembrare improvvisati.
+        </div>
+      </div>
+      <div class="card" style="border-top: 3px solid var(--gold);">
+        <div class="card-title">🔒 Bonus di Commitment</div>
+        <div class="card-body">
+          Benefit esclusivi del piano annuale. <strong>Non esistono sul mensile — mai.</strong> Creano una distinzione permanente che non è solo di prezzo.<br><br>
+          <ul class="clist">
+            <li>Alert personalizzati avanzati (filtri multipli per zona e prezzo)</li>
+            <li>Report settimanale dedicato alla zona di interesse</li>
+            <li>Accesso beta feature prima del roll-out generale</li>
+            <li>Onboarding dedicato (Annuale Pro: call 30 min)</li>
+            <li>Report storico 30 giorni incluso all'attivazione</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="border-top: 3px solid var(--green);">
+        <div class="card-title">🔄 Bonus Geografico (cross-sell)</div>
+        <div class="card-body">
+          Per chi opera su più aree. L'espansione geografica è un upsell naturale — non forzato.<br><br>
+          <ul class="clist">
+            <li>Acquisto zona singola → suggest pacchetto Italia con risparmio esplicito</li>
+            <li>"Con Italia risparmi X rispetto a 2 piani separati" — trigger automatico Stripe</li>
+            <li>Sequenza email dedicata per abbonati attivi da 2+ mesi su zona singola</li>
+          </ul><br>
+          <strong style="color:var(--ink2)">Timing ideale:</strong> proporre l'espansione geografica dopo che l'utente ha già trovato un deal sulla sua zona principale. Il timing di soddisfazione massima.
+        </div>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top: 24px;"><strong>Cosa NON fare:</strong> Non creare urgenze artificiali continue. Non scontare in modo reattivo — distruggi il pricing power. Non usare countdown timer fasulli su audience professionale. L'urgenza reale è questa: ogni giorno senza Ratio, qualcun altro vede la classifica al posto tuo. Usala.</div>
+
+  </div>
+</section>
+
+<!-- ══════════════ REFERRAL & COMMUNITY ══════════════ -->
+<section id="referral" class="section">
+  <div class="hero-band">
+    <div>
+      <div class="hero-label">Funnel #8 — Crescita Organica</div>
+      <div class="hero-title">Referral<br><em>&amp; Community</em></div>
+      <p class="hero-desc">Per un prodotto B2B professionale il referral non è "invita un amico" — è un meccanismo di reputazione professionale. Il momento giusto per chiederlo è quando l'utente ha appena avuto la sua prima soddisfazione concreta.</p>
+    </div>
+    <div class="hero-num">08</div>
+  </div>
+
+  <div class="content">
+
+    <div class="s-label">Programma referral — struttura</div>
+
+    <div class="g3">
+      <div class="card" style="border-top: 3px solid var(--green);">
+        <div class="card-title">🤝 Referral Diretto</div>
+        <div class="card-body">
+          Semplice, simmetrico, nessuna piattaforma necessaria all'inizio.<br><br>
+          <strong style="color:var(--ink2)">Chi porta:</strong> 1 mese gratis sul prossimo rinnovo.<br>
+          <strong style="color:var(--ink2)">Chi viene portato:</strong> Trial a €25 invece di €50.<br><br>
+          <strong style="color:var(--ink2)">Come si traccia:</strong> Codice referral = nome dell'utente (es. "MARCO"). Inserito al checkout. Tracciamento manuale nel CRM finché il volume lo permette.<br><br>
+          <strong style="color:var(--ink2)">Quando si attiva:</strong> Email al giorno 7-14 dall'abbonamento, nel momento di soddisfazione massima — dopo che hanno trovato il primo immobile interessante.
+        </div>
+      </div>
+      <div class="card" style="border-top: 3px solid var(--gold);">
+        <div class="card-title">🏢 Referral B2B — Agenti Hunter</div>
+        <div class="card-body">
+          Non è referral — è un canale B2B. Un agente hunter può portare 3-5 clienti in una volta. Trattarlo separatamente con una proposta dedicata.<br><br>
+          <strong style="color:var(--ink2)">Proposta:</strong> "Se gestisci mandati per investitori, parliamo di una partnership." Accesso a prezzo agevolato in cambio di un minimo di referral mensili.<br><br>
+          <strong style="color:var(--ink2)">Struttura:</strong> Accesso annuale a €1.500 (invece di €2.100) per chi porta almeno 2 nuovi abbonati al mese. Auto-sostenibile dal secondo mese.
+        </div>
+      </div>
+      <div class="card" style="border-top: 3px solid var(--blue);">
+        <div class="card-title">⭐ Ambassador Program</div>
+        <div class="card-body">
+          Fase 2 — quando hai 20+ abbonati soddisfatti. Scegli i 5 più attivi manualmente.<br><br>
+          <strong style="color:var(--ink2)">Benefit:</strong> Accesso gratuito per 3 mesi.<br><br>
+          <strong style="color:var(--ink2)">In cambio:</strong><br>
+          <ul class="clist">
+            <li>1 testimonianza scritta (citabile)</li>
+            <li>Disponibilità a 1 call con potenziali clienti su richiesta</li>
+            <li>1 post LinkedIn organico sull'utilizzo di Ratio</li>
+          </ul><br>
+          <strong style="color:var(--ink2)">Approccio:</strong> Selezione personale, relazione individuale — non un programma formalizzato con badge e dashboard.
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="s-label">Webinar mensile — canale community ad alto ROI</div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">📡 Struttura del webinar</div>
+        <div class="card-body">
+          <strong style="color:var(--ink2)">Titolo tipo:</strong> "Mercato immobiliare romano — cosa sta succedendo questa settimana"<br><br>
+          <strong style="color:var(--ink2)">Durata:</strong> 45 minuti — 30 min contenuto, 15 min Q&A<br><br>
+          <strong style="color:var(--ink2)">Frequenza:</strong> Mensile<br><br>
+          <strong style="color:var(--ink2)">Accesso:</strong> Aperto a tutti — trial attivi, abbonati, nurturing non-convertiti, lead dalla waitlist. È un canale di community E di riattivazione.<br><br>
+          <strong style="color:var(--ink2)">Costo:</strong> Zero. Google Meet o Zoom gratuito. Effort: medio (preparazione dati + conduzione).
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🎯 Struttura di conversione integrata</div>
+        <div class="card-body">
+          Il webinar non è solo intrattenimento — ha una CTA precisa alla fine.<br><br>
+          <strong style="color:var(--ink2)">Ultimi 5 minuti:</strong> "Chi si abbona entro 24h dalla call riceve [bonus specifico]." L'offerta è esclusiva per i presenti — non nella newsletter.<br><br>
+          <strong style="color:var(--ink2)">Post-webinar:</strong> Email entro 2h ai partecipanti con il link all'offerta. Email entro 24h ai non-partecipanti con la registrazione e l'offerta aperta per altre 24h.<br><br>
+          <strong style="color:var(--ink2)">Obiettivi simultanei:</strong> educazione, social proof, riattivazione non-convertiti, retention abbonati, brand authority.
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="s-label">LinkedIn organico — canale di brand authority</div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">📝 Tipologia di contenuto (2-3 post/settimana)</div>
+        <div class="card-body">
+          <ul class="clist">
+            <li><strong style="color:var(--ink2)">Dato di mercato:</strong> "Questa settimana su Roma: X immobili sotto il 15% di media. La zona più attiva: [zona]." — nessuna CTA, solo informazione.</li>
+            <li><strong style="color:var(--ink2)">Caso studio anonimizzato:</strong> "Un investitore ha trovato questo immobile su Ratio. Ecco perché era un affare." — dati reali, nessun nome.</li>
+            <li><strong style="color:var(--ink2)">Educazione Street Price:</strong> Post che spiega la logica dello scostamento. Posiziona Ratio come fonte autorevole, non come venditore.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🔗 Collegamento al funnel</div>
+        <div class="card-body">
+          Il contenuto organico non converte direttamente — costruisce autorevolezza nel tempo.<br><br>
+          <strong style="color:var(--ink2)">Regola:</strong> Almeno 1 post al mese deve puntare esplicitamente alla landing page o al trial. Gli altri sono puri contenuti di valore.<br><br>
+          <strong style="color:var(--ink2)">Matched audience:</strong> La lista email degli utenti trial può essere caricata su LinkedIn Campaign Manager. Gli stessi post organici che vedono i follower vengono mostrati come sponsored a questa lista nei giorni critici (scadenza trial, recovery window). Budget: €5-10/giorno su audience ristretta.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ RETENTION & WIN-BACK ══════════════ -->
+<section id="retention" class="section">
+  <div class="hero-band">
+    <div>
+      <div class="hero-label">Funnel #9 — Lifetime Value</div>
+      <div class="hero-title">Retention<br><em>&amp; Win-Back</em></div>
+      <p class="hero-desc">Quattro sistemi paralleli: onboarding abbonato, upgrade mensile→annuale, win-back abbonato a rischio churn, nurturing long game per i non-convertiti (mese 1-6). Ognuno ha timing e tono precisi.</p>
+    </div>
+    <div class="hero-num">09</div>
+  </div>
+
+  <div class="content">
+
+    <div class="s-label">Post-conversione — onboarding abbonato</div>
+
+    <div class="note"><strong>Errore comune:</strong> Mandare lo stesso onboarding del trial a chi si è appena abbonato. L'utente ha già usato il prodotto — non trattarlo come un nuovo. Onboarding abbonato = conferma della scelta + attivazione benefit + introduzione referral.</div>
+
+    <div class="flow-row">
+      <div class="flow-card">
+        <div class="fc-icon">🎉</div>
+        <div class="fc-step">Giorno 1</div>
+        <div class="fc-title">Email benvenuto abbonato</div>
+        <div class="fc-body">"Bentornato nella classifica. Da oggi è tua ogni mattina." Consegna immediata di tutti i bonus promessi. Nessun tutorial — l'utente sa già usare il prodotto. Introduce il referral program in modo naturale.</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <div class="fc-icon">📊</div>
+        <div class="fc-step">Giorni 7-14</div>
+        <div class="fc-title">Attivazione referral</div>
+        <div class="fc-body">Il momento giusto per chiedere un referral è dopo la prima soddisfazione concreta. "Hai qualcuno nella tua rete che fa quello che fai tu? Se lo porti su Ratio, prendi un mese gratis. Lui entra a €25."</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <div class="fc-icon">⬆️</div>
+        <div class="fc-step">Giorno 25-28</div>
+        <div class="fc-title">Proposta upgrade mensile→annuale</div>
+        <div class="fc-body">Prima che arrivi la fattura del secondo mese: "Stai per rinnovare a €315. Con l'annuale paghi €175/mese e non ci pensi per 12 mesi — €1.680 di risparmio." CTA diretta. Nessuna pressione.</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <div class="fc-icon">💬</div>
+        <div class="fc-step">Giorno 30</div>
+        <div class="fc-title">NPS + Testimonianza</div>
+        <div class="fc-body">Sondaggio 2 domande. Punteggio 9-10: invito a testimonianza scritta. Punteggio 7-8: call di feedback. Punteggio 0-6: chiamata diretta per capire il problema e salvare il rapporto prima del churn.</div>
+        <div class="fc-tags"><span class="tag tag-cp">NPS target >50</span></div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="s-label">Win-back abbonato — pausa come alternativa al churn</div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">⏸️ Meccanismo di pausa abbonamento</div>
+        <div class="card-body">
+          Per un SaaS B2B dove gli utenti possono avere periodi di inattività (tra un'operazione e l'altra), offrire una pausa di 1 mese invece della cancellazione salva il 20-30% dei churner.<br><br>
+          <strong style="color:var(--ink2)">Come funziona:</strong> Quando un abbonato sta per disdire, prima della cancellazione definitiva appare l'opzione "Metti in pausa per 1 mese — gratis." Il mese successivo si riattiva automaticamente.<br><br>
+          <strong style="color:var(--ink2)">Perché funziona:</strong> Costa poco (1 mese di accesso perso), recupera molto (evita la perdita definitiva dell'abbonato e il costo di riacquisizione).
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🔄 Sequenza win-back abbonato (pre-churn)</div>
+        <div class="card-body">
+          Se l'utente non apre il software per 2+ settimane consecutive, scatta la sequenza preventiva:<br><br>
+          <ul class="clist">
+            <li><strong style="color:var(--ink2)">Email 1 (giorno 14 inattività):</strong> "Ci sei ancora?" con dato di mercato reale della loro zona — nessuna menzione della cancellazione.</li>
+            <li><strong style="color:var(--ink2)">Email 2 (giorno 21 inattività):</strong> "La classifica della tua zona ha avuto X movimenti questa settimana." Dato reale, CTA soft di rientro.</li>
+            <li><strong style="color:var(--ink2)">Email 3 (3 giorni prima del rinnovo):</strong> Offri la pausa come opzione prima che cancellino da soli.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="s-label">Nurturing long game — non-convertiti mese 1-6</div>
+
+    <div class="note"><strong>Principio:</strong> Chi non converte subito non è perso. Nel real estate italiano i cicli di decisione sono lunghi. L'obiettivo non è convertire — è restare top of mind finché il timing per loro è giusto.</div>
+
+    <div class="flow-row">
+      <div class="flow-card">
+        <div class="fc-icon">📮</div>
+        <div class="fc-step">Settimane 2 e 4</div>
+        <div class="fc-title">Dato di mercato — bassa frequenza</div>
+        <div class="fc-body">Email con 1 dato di mercato romano reale. Zero CTA di vendita. Solo informazione. "Questa settimana su Roma: 14 immobili sotto il 12% di media su Via [X]. Questo è quello che vedono gli abbonati ogni mattina."</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <div class="fc-icon">📮</div>
+        <div class="fc-step">Mese 2-3</div>
+        <div class="fc-title">Social proof indiretto</div>
+        <div class="fc-body">"Questo mese gli abbonati Ratio hanno monitorato X immobili sotto prezzo su Roma. La zona più attiva: [zona]. Media scostamento trovato: 18%." Ratio come fonte autorevole. CTA molto soft: "Se sei pronto, il link è qui."</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <div class="fc-icon">📮</div>
+        <div class="fc-step">Mese 4-6</div>
+        <div class="fc-title">Brand authority — frequenza ridotta</div>
+        <div class="fc-body">Una email ogni 6-8 settimane. Contenuto: trend di mercato romano, analisi stagionali, notizie rilevanti per investitori. Ratio come newsletter di settore, non come venditore. Quando decidono di muoversi, Ratio è già nella testa.</div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <div class="s-label">KPI di sistema — dashboard retention</div>
+
+    <div class="card" style="overflow-x:auto; margin: 20px 0;">
+      <table style="width:100%; border-collapse:collapse; font-size:12.5px;">
+        <thead>
+          <tr style="background:var(--bg2);">
+            <th style="padding:10px 14px; text-align:left; color:var(--ink); font-weight:600; border-bottom:1px solid var(--border);">KPI</th>
+            <th style="padding:10px 14px; text-align:left; color:var(--ink); font-weight:600; border-bottom:1px solid var(--border);">Target</th>
+            <th style="padding:10px 14px; text-align:left; color:var(--ink); font-weight:600; border-bottom:1px solid var(--border);">Come si misura</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 14px; color:var(--ink2); font-weight:500;">Trial → Paid conversion rate</td><td style="padding:10px 14px; color:var(--green); font-weight:600;">28-35%</td><td style="padding:10px 14px; color:var(--muted);">CRM / Stripe</td></tr>
+          <tr style="border-bottom:1px solid var(--border); background:var(--bg);"><td style="padding:10px 14px; color:var(--ink2); font-weight:500;">% abbonati su piano annuale</td><td style="padding:10px 14px; color:var(--green); font-weight:600;">&gt;40%</td><td style="padding:10px 14px; color:var(--muted);">Stripe</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 14px; color:var(--ink2); font-weight:500;">Email open rate (sequenza trial)</td><td style="padding:10px 14px; color:var(--green); font-weight:600;">&gt;50%</td><td style="padding:10px 14px; color:var(--muted);">Email platform</td></tr>
+          <tr style="border-bottom:1px solid var(--border); background:var(--bg);"><td style="padding:10px 14px; color:var(--ink2); font-weight:500;">WhatsApp response rate</td><td style="padding:10px 14px; color:var(--green); font-weight:600;">&gt;25%</td><td style="padding:10px 14px; color:var(--muted);">WhatsApp Business</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 14px; color:var(--ink2); font-weight:500;">Recovery rate (non-conv. entro 30gg)</td><td style="padding:10px 14px; color:var(--green); font-weight:600;">10-15%</td><td style="padding:10px 14px; color:var(--muted);">CRM</td></tr>
+          <tr style="border-bottom:1px solid var(--border); background:var(--bg);"><td style="padding:10px 14px; color:var(--ink2); font-weight:500;">Referral rate (abbonati con ≥1 referral)</td><td style="padding:10px 14px; color:var(--green); font-weight:600;">&gt;15%</td><td style="padding:10px 14px; color:var(--muted);">CRM manuale</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 14px; color:var(--ink2); font-weight:500;">Churn mese 1→2</td><td style="padding:10px 14px; color:var(--green); font-weight:600;">&lt;20%</td><td style="padding:10px 14px; color:var(--muted);">Stripe / fatturazione</td></tr>
+          <tr style="background:var(--bg);"><td style="padding:10px 14px; color:var(--ink2); font-weight:500;">NPS abbonati mese 1</td><td style="padding:10px 14px; color:var(--green); font-weight:600;">&gt;50</td><td style="padding:10px 14px; color:var(--muted);">Sondaggio 2 domande</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="hl-box">
+      <div class="hl-icon">📅</div>
+      <div>
+        <div class="hl-title">Reporting cadence</div>
+        <div class="hl-body">
+          <strong>Prime 4 settimane dal lancio:</strong> revisione settimanale di tutti i KPI. Identifica subito cosa non funziona nella sequenza.<br><br>
+          <strong>Mese 2-3:</strong> revisione bisettimanale. Focus su churn rate e upgrade mensile→annuale.<br><br>
+          <strong>Mese 4+:</strong> revisione mensile. Il sistema è rodato — focus su referral rate e nurturing long game.
+        </div>
+      </div>
     </div>
 
   </div>
@@ -1712,7 +2265,7 @@ footer {
     <div class="brand-mark" style="width:24px; height:24px; font-size:11px;">LD</div>
     <span class="ft-text">Ratio — LD Group · Documento riservato</span>
   </div>
-  <div class="ft-text">Architettura Funnel v1.0 — Aprile 2026</div>
+  <div class="ft-text">Architettura Funnel v2.0 — Aprile 2026 — Lifecycle completo con segmentazione comportamentale</div>
 </footer>
 
 <script>
@@ -1730,7 +2283,7 @@ footer {
   document.querySelectorAll('.ov-card').forEach((card, i) => {
     card.addEventListener('click', function() {
       const tabs = document.querySelectorAll('.nav-tab');
-      const ids = ['overview','acquisition','waitlist','trial','email','pricing'];
+      const ids = ['overview','acquisition','waitlist','trial','segmentation','email','pricing','upsell','referral','retention'];
       if (i < ids.length) {
         show(ids[i], tabs[i]);
       }
