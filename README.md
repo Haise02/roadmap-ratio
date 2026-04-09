@@ -1,6 +1,23 @@
-# Ratio — Architettura Funnel v2.0
+# Ratio — Architettura Funnel v2.1
 
 Documento interno LD Group. Mappa strategica del lifecycle completo: acquisizione, trial, segmentazione comportamentale, conversione, upsell, referral, retention e win-back.
+
+## Pricing (aggiornato aprile 2026)
+
+| Piano | Prezzo | Note |
+|-------|--------|------|
+| Trial | €50 / 3 giorni | Accesso completo, zona a scelta |
+| Mensile | €350/mese | Sblocca 1 zona (Nord / Centro / Sud) |
+| Annuale Smart | €2.600/anno (€217/mese) | Floor price — mai sotto |
+| Annuale Pro | €2.999/anno (€250/mese) | Floor price — mai sotto |
+
+Upsell geografico: zona singola → Italia completa.
+
+## Copertura geografica — 3 zone + Italia
+
+- **Nord** — Valle d'Aosta, Piemonte, Liguria, Lombardia, Trentino, Veneto, FVG, Emilia Romagna
+- **Centro** — Toscana, Marche, Umbria, Lazio, Abruzzo, Sardegna
+- **Sud** — Sicilia, Molise, Campania, Puglia, Basilicata, Calabria
 
 ## Contenuto — 10 sezioni
 
@@ -9,31 +26,27 @@ Documento interno LD Group. Mappa strategica del lifecycle completo: acquisizion
 - **Funnel Waitlist** — pre-lancio, nurturing, sequenza outreach diretto
 - **Funnel Trial → Paid** — checkout Stripe, le 72 ore decisive, automazioni
 - **Segmentazione Comportamentale** — 3 bucket (Attivo/Tiepido/Fantasma), matrice canale×bucket
-- **Sequenza Email** — email biforcate per bucket, WhatsApp chirurgico, LinkedIn DM
+- **Sequenza Email** — 27 template (9 × 3 zone), tono customer care → commercial, 1 solo campo dinamico [NOME]
 - **Piani & Pricing** — architettura decoy a 4 livelli (Trial, Mensile, Annuale Smart, Annuale Pro)
-- **Upsell & Bonus** — sequenza post-trial con timing preciso, 3 categorie di bonus
-- **Referral & Community** — referral diretto, canale B2B agenti, ambassador program, webinar mensile
-- **Retention & Win-Back** — onboarding abbonato, upgrade mensile→annuale, pausa anti-churn, nurturing long game mese 1-6, KPI dashboard
+- **Upsell & Bonus** — Report Storico 30 giorni come referral bonus (zero costo marginale)
+- **Referral & Community** — referral via email reply (no codici), B2B agenti, ambassador program
+- **Retention & Win-Back** — onboarding abbonato, upgrade mensile→annuale, pausa anti-churn, nurturing long game
 
-## Novità v2.0 rispetto a v1.0
+## Novità v2.1 rispetto a v2.0
 
-- Segmentazione comportamentale con 3 bucket (Attivo / Tiepido / Fantasma)
-- Sequenza email biforcata per comportamento (non solo per tempo)
-- Pricing decoy a 4 livelli con Annuale Smart come piano raccomandato
-- Sistema bonus integrato nel funnel (non aggiunto a posteriori)
-- Referral program strutturato con referral diretto, B2B e ambassador
-- Webinar mensile come canale community con struttura di conversione integrata
-- Meccanismo di pausa abbonamento come alternativa al churn
-- Nurturing long game mese 1-6 per non-convertiti
-- KPI dashboard completa con target e strumenti di misurazione
+- Pricing aggiornato: Mensile €350, Smart €2.600/anno, Pro €2.999/anno con floor price fissi
+- Modello geografico a 3 zone operative (Nord/Centro/Sud) + pacchetto Italia
+- Referral semplificato: bonus = Report Storico 30 giorni (zero costo marginale, zero infrastruttura codici)
+- Sequenza email a 9 email per zona (rimossa email Street Price — già coperta dalla classifica)
+- Unico campo dinamico nelle email: [NOME] — tutto il resto è testo fisso o vago
 
 ## Deploy
 
-Il progetto è un singolo file HTML statico. Compatibile con Vercel, Netlify, GitHub Pages.
+Progetto statico. Un file HTML. Compatibile con Vercel, Netlify, GitHub Pages.
 
 ```bash
 # Deploy su Vercel via CLI
-vercel deploy
+npx vercel --prod
 ```
 
 ---
